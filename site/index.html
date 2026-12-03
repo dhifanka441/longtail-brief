@@ -8,246 +8,248 @@
 <style>
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: #f4f4f2; color: #25231e;
+  body { margin: 0; background: #eae5d8; color: #2b2620;
     font-family: "Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto,
     "Noto Sans", "Helvetica Neue", Arial, sans-serif;
     font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
   .site-wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
   .site-head { display: flex; justify-content: space-between; align-items: center;
-    gap: 16px; padding: 18px 0 16px; border-bottom: 1px solid #e7e4dc; flex-wrap: wrap; }
+    gap: 16px; padding: 18px 0 16px; border-bottom: 1px solid #d5cdb8; flex-wrap: wrap; }
   .site-brand { font-size: .8rem; font-weight: 800; letter-spacing: .22em;
-    text-transform: uppercase; color: #25231e; text-decoration: none; }
+    text-transform: uppercase; color: #2b2620; text-decoration: none; }
   .site-brand i { color: #b3402e; font-style: normal; }
   .site-nav { display: flex; gap: 22px; flex-wrap: wrap; }
-  .site-nav a { color: #71706a; text-decoration: none; font-size: .85rem; font-weight: 550; }
+  .site-nav a { color: #7a7264; text-decoration: none; font-size: .85rem; font-weight: 550; }
   .site-nav a:hover { color: #b3402e; }
   .site-hero { padding: 64px 0 8px; max-width: 860px; }
   .site-kicker { font-size: .72rem; font-weight: 750; letter-spacing: .18em;
     text-transform: uppercase; color: #b3402e; margin: 0 0 18px; }
   .site-h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800;
-    letter-spacing: -.03em; line-height: 1.04; margin: 0 0 20px; }
+    letter-spacing: -.03em; line-height: 1.04; margin: 0 0 20px; font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
   .site-h1 .acc { color: #b3402e; }
-  .site-lede { font-size: 1.13rem; line-height: 1.6; color: #71706a; margin: 0 0 34px; max-width: 44em; }
+  .site-lede { font-size: 1.13rem; line-height: 1.6; color: #7a7264; margin: 0 0 34px; max-width: 44em; }
   .site-heronum { display: flex; align-items: flex-end; gap: 18px 44px; flex-wrap: wrap;
-    border-top: 1px solid #e7e4dc; border-bottom: 1px solid #e7e4dc; padding: 22px 0 20px; }
+    border-top: 1px solid #d5cdb8; border-bottom: 1px solid #d5cdb8; padding: 22px 0 20px; }
   .site-bignum { font-size: clamp(3.4rem, 9vw, 5.6rem); font-weight: 820;
     letter-spacing: -.035em; line-height: .95; }
   .site-bignum.pos { color: #33691e; } .site-bignum.neg { color: #b3402e; }
   .site-heroside { padding-bottom: 8px; }
   .site-heroside .lab { display: block; font-size: .68rem; font-weight: 700;
-    letter-spacing: .14em; text-transform: uppercase; color: #71706a; margin-bottom: 5px; }
+    letter-spacing: .14em; text-transform: uppercase; color: #7a7264; margin-bottom: 5px; }
   .site-heroside .val { font-size: 1.06rem; font-weight: 650; line-height: 1.45; }
   .site-ticker { display: flex; gap: 8px 30px; flex-wrap: wrap; padding: 14px 0 0;
-    font-size: .83rem; color: #71706a; }
-  .site-ticker b { color: #25231e; font-weight: 650; }
+    font-size: .83rem; color: #7a7264; }
+  .site-ticker b { color: #2b2620; font-weight: 650; }
   .site-snap { display: inline-block; margin: 26px 0 0; font-size: .78rem; font-weight: 600;
-    color: #b3402e; border: 1px solid #e7e4dc; border-radius: 999px; padding: 6px 14px; }
+    color: #b3402e; border: 1px solid #d5cdb8; border-radius: 999px; padding: 6px 14px; }
   .contest-band { display: inline-block; margin: 26px 0 0;
     font-size: .78rem; font-weight: 700; letter-spacing: .04em;
-    color: #b3402e; background: #faf0ec; border: 1px solid #eccdc0;
+    color: #b3402e; background: #f8ede8; border: 1px solid #e2c2b4;
     border-radius: 999px; padding: 8px 18px; }
-  .site-note { font-size: .82rem; color: #71706a; line-height: 1.6; margin: 12px 0 0; max-width: 46em; }
+  .site-note { font-size: .82rem; color: #7a7264; line-height: 1.6; margin: 12px 0 0; max-width: 46em; }
   .site-sec { padding: 56px 0 0; }
   .site-sec-h { font-size: .78rem; font-weight: 750; letter-spacing: .17em;
-    text-transform: uppercase; color: #71706a; margin: 0 0 8px; }
-  .site-sec-sub { font-size: 1.02rem; color: #71706a; line-height: 1.6; margin: 0 0 22px; max-width: 44em; }
-  .rs { margin-top: 4px; }
+    text-transform: uppercase; color: #7a7264; margin: 0 0 8px; }
+  .site-sec-sub { font-size: 1.02rem; color: #7a7264; line-height: 1.6; margin: 0 0 22px; max-width: 44em; }
+  .rs { border: 1px solid #d5cdb8; border-radius: 20px; overflow: hidden; }
   .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0;
-    border-top: 1px solid #e7e4dc; }
+    border-top: 1px solid #d5cdb8; }
   .step { padding: 22px 22px 6px 0; }
-  .step + .step { border-left: 1px solid #e7e4dc; padding-left: 22px; }
+  .step + .step { border-left: 1px solid #d5cdb8; padding-left: 22px; }
   .step .no { font-size: 2rem; font-weight: 800; letter-spacing: -.02em; color: #b3402e; line-height: 1; }
   .step h3 { font-size: 1rem; font-weight: 700; margin: 12px 0 7px; letter-spacing: -.01em; }
-  .step p { font-size: .9rem; line-height: 1.6; color: #71706a; margin: 0 0 16px; }
-  .runson { border-top: 1px solid #e7e4dc; }
+  .step p { font-size: .9rem; line-height: 1.6; color: #7a7264; margin: 0 0 16px; }
+  .runson { border-top: 1px solid #d5cdb8; }
   .runrow { display: grid; grid-template-columns: 300px 1fr; gap: 8px 30px;
-    padding: 13px 0; border-bottom: 1px solid #e7e4dc; }
+    padding: 13px 0; border-bottom: 1px solid #d5cdb8; }
   .runrow code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    font-size: .8rem; color: #25231e; word-break: break-all; }
-  .runrow span { font-size: .9rem; color: #71706a; line-height: 1.55; }
-  .keynote { margin: 22px 0 0; border: 1px solid #e7e4dc; border-radius: 14px;
-    padding: 18px 22px; font-size: .92rem; line-height: 1.65; color: #71706a; }
-  .keynote b { color: #25231e; }
-  .site-foot { margin: 72px 0 0; border-top: 1px solid #e7e4dc; padding: 22px 0 40px;
+    font-size: .8rem; color: #2b2620; word-break: break-all; }
+  .runrow span { font-size: .9rem; color: #7a7264; line-height: 1.55; }
+  .keynote { margin: 22px 0 0; border: 1px solid #d5cdb8; border-radius: 14px;
+    padding: 18px 22px; font-size: .92rem; line-height: 1.65; color: #7a7264; }
+  .keynote b { color: #2b2620; }
+  .site-foot { margin: 72px 0 0; border-top: 1px solid #d5cdb8; padding: 22px 0 40px;
     display: flex; justify-content: space-between; gap: 12px 30px; flex-wrap: wrap;
-    font-size: .83rem; color: #71706a; }
-  .site-foot a { color: #71706a; }
+    font-size: .83rem; color: #7a7264; }
+  .site-foot a { color: #7a7264; }
   @media (max-width: 720px) {
     .runrow { grid-template-columns: 1fr; }
     .step + .step { border-left: none; padding-left: 0; }
     .site-hero { padding-top: 44px; }
   }
 
-/* ---- embedded report (the brief itself, modern dashboard design) ---- */
-.rs { color:#25231e; margin:0; padding:6px 0 0;
-    font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
-    font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
-.rs main { max-width: 880px; margin: 0 auto; }
-.rs .appbar { display:flex; align-items:center;
-    justify-content:space-between; gap:12px 18px; flex-wrap:wrap;
-    margin-bottom:20px; }
-.rs .brand { display:flex; align-items:center; gap:11px;
-    font-size:1.07rem; font-weight:800; letter-spacing:-.015em;
-    color:#25231e; }
-.rs .brand .mark { width:34px; height:34px; border-radius:10px;
-    background:#b3402e; color:#fff; flex:none;
-    display:inline-flex; align-items:center; justify-content:center;
-    font-size:.78rem; font-weight:800; letter-spacing:.03em; }
-.rs .brand .acc { color:#b3402e; }
-.rs .appmeta { display:flex; align-items:center; gap:8px 14px;
-    flex-wrap:wrap; font-size:.83rem; color:#71706a; }
-.rs .appmeta .date { font-weight:650; color:#25231e; }
-.rs .archlink { color:#b3402e; text-decoration:none; font-weight:650;
-    background:#fff; border:1px solid #e7e4dc; border-radius:999px;
-    padding:6px 14px; }
-.rs .archlink:hover { border-color:#b3402e; }
-.rs .contest-band { margin:0 0 20px; }
-.rs .contest-band span { display:inline-block;
+/* ---- embedded report (the project's own redesigned report design) ---- */
+.rs { background:#eae5d8; color:#2b2620; margin:0;
+    padding:36px 16px 72px;
+    font-family: Georgia, 'Times New Roman', serif;
+    -webkit-font-smoothing: antialiased; }
+.rs main { max-width: 820px; margin: 0 auto; background:#fdfcf8;
+    border:1px solid #d5cdb8; border-radius:3px;
+    padding:44px 52px 36px;
+    box-shadow:0 1px 2px rgba(43,38,32,.06),
+      0 24px 56px -16px rgba(43,38,32,.22); }
+.rs .kicker { text-align:center; letter-spacing:.34em; font-size:.66rem;
+    text-transform:uppercase; color:#8a8172; margin-bottom:4px;
+    font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif; font-weight:600; }
+.rs h1 { text-align:center; font-size:3.35rem; line-height:1.02;
+    letter-spacing:-.022em; margin:4px 0 6px; font-weight:700; }
+.rs .dateline { text-align:center; color:#7a7264; font-size:.84rem;
+    font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif; letter-spacing:.02em;
+    border-bottom:3px solid #2b2620; padding-bottom:15px; }
+.rs .rule-accent { height:1px; background:#b3402e; margin-top:3px; }
+.rs .contest-band { text-align:center; margin:20px 0 0; }
+.rs .contest-band span { display:inline-block; font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
     font-size:.72rem; font-weight:700; letter-spacing:.05em;
-    color:#b3402e; background:#faf0ec; border:1px solid #eccdc0;
+    color:#b3402e; background:#f8ede8; border:1px solid #e2c2b4;
     border-radius:999px; padding:7px 16px; }
-.rs .weather { font-size:2rem; line-height:1.28; font-weight:800;
-    letter-spacing:-.022em; margin:2px 0 22px; }
-.rs .statsband { display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(148px, 1fr));
-    gap:12px; margin:0 0 26px; }
-.rs .scell { background:#fff; border:1px solid #e7e4dc;
-    border-radius:14px; padding:15px 17px 13px;
-    box-shadow:0 1px 2px rgba(30,27,20,.04); }
-.rs .scell .lab { display:block;
-    font-size:.64rem; font-weight:700; letter-spacing:.12em;
-    text-transform:uppercase; color:#71706a; margin-bottom:5px; }
-.rs .scell b { font-size:1.32rem; font-weight:800; letter-spacing:-.015em;
-    line-height:1.15; }
-.rs .scell .sub2 { display:block; font-size:.82rem; color:#71706a;
-    margin-top:2px; }
-.rs .card { background:#fff; border:1px solid #e7e4dc;
-    border-radius:18px; padding:26px 28px 22px; margin:0 0 18px;
-    box-shadow:0 1px 2px rgba(30,27,20,.04),
-      0 16px 36px -28px rgba(30,27,20,.25); }
-.rs h2 { display:flex; align-items:center; gap:11px;
-    font-size:1.18rem; font-weight:750; letter-spacing:-.015em;
-    margin:0 0 10px; }
-.rs h2 .no { display:inline-flex; align-items:center; flex:none;
-    justify-content:center; width:26px; height:26px;
-    background:#b3402e; border-radius:8px; color:#fff;
-    font-size:.82rem; font-weight:800; }
-.rs p.lede { line-height:1.62; font-size:.98rem; color:#55534c;
+.rs .mm-legend { font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif; font-size:.78rem; color:#7a7264;
+    margin:2px 0 0; }
+.rs .weather { font-size:1.58rem; line-height:1.42; text-align:left;
+    margin:30px 2px 20px; padding-left:22px; font-style:italic;
+    border-left:3px solid #b3402e; }
+.rs .statsband { display:grid; grid-template-columns:repeat(4,1fr);
+    border-top:1px solid #e0dac8; border-bottom:1px solid #e0dac8;
     margin:0 0 6px; }
-.rs .subhead { font-size:.68rem; font-weight:750;
-    letter-spacing:.14em; text-transform:uppercase; color:#71706a;
+.rs .scell { padding:13px 16px 12px 0; }
+.rs .scell + .scell { border-left:1px solid #e0dac8;
+    padding-left:16px; }
+.rs .scell .lab { display:block; font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size:.66rem; font-weight:700; letter-spacing:.13em;
+    text-transform:uppercase; color:#8a8172; margin-bottom:4px; }
+.rs .scell b { font-size:1.28rem; font-weight:700; letter-spacing:-.01em;
+    font-variant-numeric:tabular-nums; line-height:1.15; }
+.rs .scell .sub2 { display:block; font-size:.84rem; color:#7a7264;
+    font-variant-numeric:tabular-nums; margin-top:1px; }
+.rs h2 { font-size:1.42rem; font-weight:700; letter-spacing:-.012em;
+    border-bottom:1px solid #ddd6c6; padding-bottom:10px;
+    margin:42px 0 14px; }
+.rs h2 .no { display:inline-flex; align-items:center;
+    justify-content:center; width:1.55em; height:1.55em;
+    background:#b3402e; border-radius:50%; color:#fdfcf8;
+    margin-right:.5em; font-size:.8em; vertical-align:.1em;
+    font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif; font-weight:800;
+    font-variant-numeric:tabular-nums; }
+.rs p.lede { line-height:1.62; font-size:1.02rem; margin:0 0 6px; }
+.rs .subhead { font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif; font-size:.7rem; font-weight:750;
+    letter-spacing:.15em; text-transform:uppercase; color:#2b2620;
     margin:20px 0 2px; }
 .rs .sheet { margin:0; }
-.rs .row { display:flex; gap:14px; padding:11px 0 10px;
-    border-top:1px solid #efede7; }
+.rs .row { display:flex; gap:16px; padding:11px 0 10px;
+    border-top:1px solid #e7e1cf; }
 .rs .row:first-child { border-top:0; }
-.rs .rk { flex:none; width:1.6em;
-    font-size:.88rem; font-weight:700; color:#a3a099; line-height:1.5; }
-.rs .row-main { line-height:1.55; font-size:.97rem; min-width:0; }
+.rs .rk { flex:none; width:1.7em; font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size:.95rem; font-weight:800; color:#a2987f;
+    font-variant-numeric:tabular-nums; line-height:1.45; }
+.rs .row-main { line-height:1.55; font-size:1rem; min-width:0; }
 .rs .row-main .note { display:block; margin-top:2px; }
 .rs ol, .rs ul { line-height:1.6; padding-left:1.3em; }
 .rs li { margin:8px 0; }
-.rs .note { color:#71706a; font-size:.9rem; }
-.rs .fig { font-weight:700; }
+.rs .note { color:#5c5546; font-size:.92rem; }
+.rs .fig { font-variant-numeric: tabular-nums; font-weight:700; }
 .rs .up { color:#2e7d4f; }
 .rs .down { color:#b3402e; }
-.rs .chart { margin:16px 0 6px; }
-.rs .mm-legend { font-size:.8rem; color:#71706a; margin:4px 0 0; }
-.rs .tablewrap { overflow-x:auto; }
-.rs table { border-collapse:collapse; width:100%; font-size:.93rem; }
-.rs td, .rs th { border-top:1px solid #efede7; padding:11px 10px;
+.rs .chart { margin:18px 0 8px; }
+.rs table { border-collapse:collapse; width:100%; font-size:.95rem; }
+.rs td, .rs th { border-top:1px solid #ddd6c6; padding:11px 8px;
     text-align:left; vertical-align:top; }
-.rs th { border-top:none; color:#71706a; font-weight:700;
-    font-size:.68rem; text-transform:uppercase; letter-spacing:.11em;
-    padding-top:2px; }
-.rs td.num, .rs th.num { text-align:right; }
+.rs th { border-top:none; color:#7a7264; font-weight:600;
+    font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size:.7rem; text-transform:uppercase; letter-spacing:.11em; }
+.rs td.num, .rs th.num { text-align:right; font-variant-numeric:tabular-nums; }
 .rs td:first-child, .rs th:first-child { padding-left:0; }
 .rs td:last-child, .rs th:last-child { padding-right:0; }
-.rs .flag { color:#8a5a12; font-size:.86rem; }
-.rs .card.datacard { background:#faf9f6; }
-.rs .datanote { font-size:.88rem; color:#55534c; line-height:1.65; }
-.rs .datanote .eyebrow { font-size:.64rem;
-    font-weight:750; letter-spacing:.2em;
+.rs .flag { color:#8a5a12; font-size:.88rem; }
+.rs .datanote { font-size:.88rem; color:#5c5546; line-height:1.65;
+    background:#fdfcf8; border:1px solid #ddd6c6; border-radius:4px;
+    padding:20px 22px 14px; }
+.rs .datanote .eyebrow { font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif; font-size:.66rem;
+    font-weight:750; letter-spacing:.22em;
     text-transform:uppercase; color:#b3402e; margin-bottom:8px; }
 .rs .datanote p { margin-top:0; }
 .rs .datanote code { font-size:.8rem; word-break:break-all; }
-.rs footer { margin-top:26px; border-top:1px solid #e7e4dc;
-    padding-top:16px; text-align:center; color:#71706a;
+.rs footer { margin-top:38px; border-top:1px solid #ddd6c6;
+    padding-top:15px; text-align:center; color:#7a7264;
+    font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
     font-size:.82rem; line-height:1.6; }
 .rs a { color:#2e7d4f; }
-.rs .muted { color:#71706a; }
+.rs .muted { color:#7a7264; }
 @media (max-width: 560px) {
-.rs .weather { font-size:1.55rem; margin-bottom:18px; }
-.rs .card { padding:20px 18px 16px; border-radius:16px; }
+.rs { padding:16px 8px 44px; }
+.rs main { padding:30px 22px 26px; }
+.rs h1 { font-size:2.2rem; }
+.rs .weather { font-size:1.3rem; padding-left:15px; margin-top:24px; }
 .rs .statsband { grid-template-columns:repeat(2,1fr); }
+.rs .scell:nth-child(odd) { border-left:0; padding-left:0; }
+.rs h2 { margin-top:36px; }
 }
 
+
 /* ---- live tool (added in the interactive rebuild) ---- */
-  .tool { margin: 34px 0 6px; border: 1px solid #e7e4dc; border-radius: 20px;
-    background: #ffffff; padding: 26px 28px 22px;
-    box-shadow: 0 1px 2px rgba(30,27,20,.06), 0 24px 56px -20px rgba(30,27,20,.25); }
-  .tool p.intro { margin: 0 0 16px; font-size: .98rem; line-height: 1.6; color: #71706a; }
+  .tool { margin: 34px 0 6px; border: 1px solid #d5cdb8; border-radius: 20px;
+    background: #fdfcf8; padding: 26px 28px 22px;
+    box-shadow: 0 1px 2px rgba(43,38,32,.06), 0 24px 56px -20px rgba(43,38,32,.25); }
+  .tool p.intro { margin: 0 0 16px; font-size: .98rem; line-height: 1.6; color: #7a7264; }
   .tool-row { display: flex; gap: 10px 18px; flex-wrap: wrap; align-items: center; }
   .tool-row button.go { font: inherit; font-weight: 700; font-size: 1.02rem; cursor: pointer;
-    background: #b3402e; color: #ffffff; border: 0; border-radius: 12px; padding: 14px 30px; }
+    background: #b3402e; color: #fdfcf8; border: 0; border-radius: 12px; padding: 14px 30px; }
   .tool-row button.go:hover { background: #993627; }
   .tool-row button.go:disabled { opacity: .55; cursor: wait; }
-  .tool-status { font-size: .9rem; color: #71706a; line-height: 1.55; }
+  .tool-status { font-size: .9rem; color: #7a7264; line-height: 1.55; }
   .tool-status.err { color: #b3402e; }
-  .keybox { margin-top: 16px; font-size: .85rem; color: #71706a; }
+  .keybox { margin-top: 16px; font-size: .85rem; color: #7a7264; }
   .keybox summary { cursor: pointer; font-weight: 600; color: #b3402e; }
   .keybox .krow { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
   .keybox input { flex: 1 1 260px; font: inherit; font-size: .85rem; padding: 9px 12px;
-    border: 1px solid #e7e4dc; border-radius: 9px; min-width: 0; background: #fff; }
+    border: 1px solid #d5cdb8; border-radius: 9px; min-width: 0; background: #fff; }
   .keybox button { font: inherit; font-size: .85rem; font-weight: 650; cursor: pointer;
-    border: 1px solid #e7e4dc; background: #f6f4ee; color: #b3402e; border-radius: 9px; padding: 9px 16px; }
+    border: 1px solid #d5cdb8; background: #f3eee0; color: #b3402e; border-radius: 9px; padding: 9px 16px; }
   .keybox p { margin: 8px 0 0; line-height: 1.55; }
   .live-lab { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
   .live-pill { display: inline-block; font-size: .76rem; font-weight: 700; color: #b3402e;
-    border: 1px solid #e7e4dc; border-radius: 999px; padding: 5px 13px; background: #ffffff; }
+    border: 1px solid #d5cdb8; border-radius: 999px; padding: 5px 13px; background: #fdfcf8; }
   .errbox { border: 1px solid #e0b7ae; background: #fdf3ef; border-radius: 16px;
     padding: 22px 26px; color: #6d2d20; line-height: 1.6; font-size: .98rem;
     font-family: "Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
   .errbox b { color: #b3402e; }
   .errbox button { font: inherit; font-weight: 700; cursor: pointer; margin-top: 12px;
     background: #b3402e; color: #fff; border: 0; border-radius: 10px; padding: 10px 22px; }
-  .loading { border: 1px solid #e7e4dc; border-radius: 16px; padding: 26px;
-    color: #71706a; background: #ffffff; font-size: .98rem; line-height: 1.6;
+  .loading { border: 1px solid #d5cdb8; border-radius: 16px; padding: 26px;
+    color: #7a7264; background: #fdfcf8; font-size: .98rem; line-height: 1.6;
     font-family: "Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
   @media (max-width: 720px) { .tool { padding: 20px 18px 16px; } }
 
 
 /* ---- live tool (added in the interactive rebuild) ---- */
-  .tool { margin: 34px 0 6px; border: 1px solid #e7e4dc; border-radius: 20px;
-    background: #ffffff; padding: 26px 28px 22px;
-    box-shadow: 0 1px 2px rgba(30,27,20,.06), 0 24px 56px -20px rgba(30,27,20,.25); }
-  .tool p.intro { margin: 0 0 16px; font-size: .98rem; line-height: 1.6; color: #71706a; }
+  .tool { margin: 34px 0 6px; border: 1px solid #d5cdb8; border-radius: 20px;
+    background: #fdfcf8; padding: 26px 28px 22px;
+    box-shadow: 0 1px 2px rgba(43,38,32,.06), 0 24px 56px -20px rgba(43,38,32,.25); }
+  .tool p.intro { margin: 0 0 16px; font-size: .98rem; line-height: 1.6; color: #7a7264; }
   .tool-row { display: flex; gap: 10px 18px; flex-wrap: wrap; align-items: center; }
   .tool-row button.go { font: inherit; font-weight: 700; font-size: 1.02rem; cursor: pointer;
-    background: #b3402e; color: #ffffff; border: 0; border-radius: 12px; padding: 14px 30px; }
+    background: #b3402e; color: #fdfcf8; border: 0; border-radius: 12px; padding: 14px 30px; }
   .tool-row button.go:hover { background: #993627; }
   .tool-row button.go:disabled { opacity: .55; cursor: wait; }
-  .tool-status { font-size: .9rem; color: #71706a; line-height: 1.55; }
+  .tool-status { font-size: .9rem; color: #7a7264; line-height: 1.55; }
   .tool-status.err { color: #b3402e; }
-  .keybox { margin-top: 16px; font-size: .85rem; color: #71706a; }
+  .keybox { margin-top: 16px; font-size: .85rem; color: #7a7264; }
   .keybox summary { cursor: pointer; font-weight: 600; color: #b3402e; }
   .keybox .krow { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
   .keybox input { flex: 1 1 260px; font: inherit; font-size: .85rem; padding: 9px 12px;
-    border: 1px solid #e7e4dc; border-radius: 9px; min-width: 0; background: #fff; }
+    border: 1px solid #d5cdb8; border-radius: 9px; min-width: 0; background: #fff; }
   .keybox button { font: inherit; font-size: .85rem; font-weight: 650; cursor: pointer;
-    border: 1px solid #e7e4dc; background: #f6f4ee; color: #b3402e; border-radius: 9px; padding: 9px 16px; }
+    border: 1px solid #d5cdb8; background: #f3eee0; color: #b3402e; border-radius: 9px; padding: 9px 16px; }
   .keybox p { margin: 8px 0 0; line-height: 1.55; }
   .live-lab { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
   .live-pill { display: inline-block; font-size: .76rem; font-weight: 700; color: #b3402e;
-    border: 1px solid #e7e4dc; border-radius: 999px; padding: 5px 13px; background: #ffffff; }
+    border: 1px solid #d5cdb8; border-radius: 999px; padding: 5px 13px; background: #fdfcf8; }
   .errbox { border: 1px solid #e0b7ae; background: #fdf3ef; border-radius: 16px;
     padding: 22px 26px; color: #6d2d20; line-height: 1.6; font-size: .98rem;
     font-family: "Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
   .errbox b { color: #b3402e; }
   .errbox button { font: inherit; font-weight: 700; cursor: pointer; margin-top: 12px;
     background: #b3402e; color: #fff; border: 0; border-radius: 10px; padding: 10px 22px; }
-  .loading { border: 1px solid #e7e4dc; border-radius: 16px; padding: 26px;
-    color: #71706a; background: #ffffff; font-size: .98rem; line-height: 1.6;
+  .loading { border: 1px solid #d5cdb8; border-radius: 16px; padding: 26px;
+    color: #7a7264; background: #fdfcf8; font-size: .98rem; line-height: 1.6;
     font-family: "Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
   @media (max-width: 720px) { .tool { padding: 20px 18px 16px; } }
 </style>
@@ -315,7 +317,6 @@
     <span><a href="issues/">Issue archive</a> · <a href="https://github.com/dhifanka441/longtail-brief">GitHub</a> · <a href="https://superteam.fun/earn">Long Tail hackathon</a></span>
   </footer>
 </div>
-<script src="vendor/gsap.min.js"></script>
 <script>"use strict";
 /* Longtail Brief — browser twin of the Python engine in this repo
    (longtail_brief/gather.py + issue.py + charts.py). Same filters,
@@ -549,8 +550,8 @@ function hbarChart(items, unit) {
   unit = unit || "%";
   if (!items.length) return "<p class='muted'>No data.</p>";
   const W = 720, LABEL_W = 178, VALUE_W = 62, BAR_H = 20, GAP = 7, TOP_PAD = 4;
-  const POS = "#2f7a52", NEG = "#b0523f", AXIS = "#a3a099", GRID = "#e8e6e1", TRACK = "#f2f1ed", TEXT = "#25231e";
-  const FONT = '"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif';
+  const POS = "#2f7a52", NEG = "#b0523f", AXIS = "#a2987f", GRID = "#e9e3d3", TRACK = "#f0ebdd", TEXT = "#2b2620";
+  const FONT = "Georgia, 'Times New Roman', serif";
   const plotW = W - LABEL_W - VALUE_W;
   const zeroX = LABEL_W + plotW / 2;
   const maxAbs = Math.max.apply(null, items.map(([, v]) => Math.abs(v))) || 1.0;
@@ -568,7 +569,7 @@ function hbarChart(items, unit) {
     const shownLabel = fitLabel(label, LABEL_W - 14);
     const labelTitle = shownLabel !== label ? "<title>" + esc(label) + "</title>" : "";
     out.push("<text x='" + (LABEL_W - 10) + "' y='" + (y + BAR_H * 0.71).toFixed(0) + "' text-anchor='end' font-size='13' fill='" + TEXT + "' font-family='" + FONT + "'>" + labelTitle + esc(shownLabel) + "</text>");
-    out.push("<rect x='" + x.toFixed(1) + "' y='" + y + "' width='" + Math.max(bw, 2).toFixed(1) + "' height='" + BAR_H + "' fill='" + color + "' rx='4'/>");
+    out.push("<rect x='" + x.toFixed(1) + "' y='" + y + "' width='" + Math.max(bw, 2).toFixed(1) + "' height='" + BAR_H + "' fill='" + color + "' rx='3'/>");
     const vx = v >= 0 ? zeroX + bw + 7 : zeroX - bw - 7;
     const anchor = v >= 0 ? "start" : "end";
     out.push("<text x='" + vx.toFixed(1) + "' y='" + (y + BAR_H * 0.71).toFixed(0) + "' text-anchor='" + anchor + "' font-size='13' font-weight='bold' fill='" + TEXT + "' style='font-variant-numeric: tabular-nums' font-family='" + FONT + "'>" + (v >= 0 ? "+" : "") + v.toFixed(1) + unit + "</text>");
@@ -582,9 +583,9 @@ function hbarChart(items, unit) {
 /* MoneyMap — squarified treemap of categories (mirrors charts.py
    moneymap_svg): block area = market cap, colour = 24h change. */
 function moneymapSvg(blocks) {
-  const MM_W = 720, MM_H = 440, PAPER = "#ffffff";
-  const POS = "#2f7a52", NEG = "#b0523f", AXIS = "#a2987f", TEXT = "#25231e";
-  const FONT = '"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif';
+  const MM_W = 720, MM_H = 440, PAPER = "#fdfcf8";
+  const POS = "#2f7a52", NEG = "#b0523f", AXIS = "#a2987f", TEXT = "#2b2620";
+  const FONT = "Georgia, 'Times New Roman', serif";
   blocks = blocks.filter(b => (b.market_cap || 0) > 0);
   if (!blocks.length) return "<p class='muted'>No data.</p>";
   const total = blocks.reduce((s, b) => s + b.market_cap, 0);
@@ -624,7 +625,7 @@ function moneymapSvg(blocks) {
     else { const t = Math.min(Math.abs(chg) / 10.0, 1.0); fill = chg >= 0 ? POS : NEG; op = 0.16 + 0.56 * t; }
     const chgTxt = (chg === null || chg === undefined) ? "n/a" : (chg >= 0 ? "+" : "") + chg.toFixed(1) + "%";
     const valTxt = usd(it.market_cap);
-    out.push("<rect x='" + x.toFixed(1) + "' y='" + y.toFixed(1) + "' width='" + Math.max(w, 0).toFixed(1) + "' height='" + Math.max(h, 0).toFixed(1) + "' fill='" + fill + "' fill-opacity='" + op.toFixed(2) + "' stroke='" + PAPER + "' stroke-width='2' rx='6'><title>" + esc(it.name) + " — market cap " + esc(valTxt) + ", " + chgTxt + " in 24h</title></rect>");
+    out.push("<rect x='" + x.toFixed(1) + "' y='" + y.toFixed(1) + "' width='" + Math.max(w, 0).toFixed(1) + "' height='" + Math.max(h, 0).toFixed(1) + "' fill='" + fill + "' fill-opacity='" + op.toFixed(2) + "' stroke='" + PAPER + "' stroke-width='1.5' rx='2'><title>" + esc(it.name) + " — market cap " + esc(valTxt) + ", " + chgTxt + " in 24h</title></rect>");
     if (w >= 118 && h >= 42) {
       out.push("<text x='" + (x + 7).toFixed(1) + "' y='" + (y + 17).toFixed(1) + "' font-size='12' font-weight='bold' fill='" + TEXT + "' font-family='" + FONT + "'>" + esc(fitLabel(it.name, w - 14, 12)) + "</text>");
       out.push("<text x='" + (x + 7).toFixed(1) + "' y='" + (y + 33).toFixed(1) + "' font-size='11' fill='" + TEXT + "' style='font-variant-numeric: tabular-nums' font-family='" + FONT + "'>" + chgTxt + " · " + esc(valTxt) + "</text>");
@@ -671,44 +672,44 @@ function renderIssue(issue) {
   const nMov = hasMM ? 3 : 2, nPool = hasMM ? 4 : 3, nNote = hasMM ? 5 : 4;
   let mmSection = "";
   if (hasMM) {
-    mmSection = "<section class='card'><h2><span class='no'>2</span>MoneyMap</h2>" +
+    mmSection = "<h2><span class='no'>2</span>MoneyMap</h2>" +
       "<p class='lede'>MoneyMap — where the money sits, and which way it moved in the last 24 hours. Each block is one CoinGecko category: its size is the category's market cap, its colour the category's 24h market-cap change (green up, red down, deeper colour for a bigger move, the scale capping at a 10% move). The map shows the largest categories of the " + mm.considered + " with at least " + usd(CATEGORY_MIN_MCAP) + " in market cap; the last block sums all the others (its change is their market-cap-weighted average). Categories overlap — one coin can belong to several — so read the map as a comparison of category sizes, not slices of one pie. It maps market-cap share and 24h movement only; it is not order-flow data.</p>" +
       "<div class='chart'>" + moneymapSvg(mm.blocks) + "</div>" +
-      "<p class='mm-legend'>Block size = market cap · colour = 24h market-cap change · hover any block for its figures.</p></section>";
+      "<p class='mm-legend'>Block size = market cap · colour = 24h market-cap change · hover any block for its figures.</p>";
   }
-  const mkt = g.mcap_change_24h_pct;
-  const mktCell = "<div class='scell'><span class='lab'>Market 24h</span><b class='" + ((mkt || 0) >= 0 ? "up" : "down") + "'>" + pct1(mkt) + "</b></div>";
   let solCell = "";
   if (sol) solCell = "<div class='scell'><span class='lab'>SOL</span><b>" + usd(sol.price) + "</b><span class='sub2'>" + pct1(sol.pct_24h) + " in 24h</span></div>";
   const btcDom = g.btc_dominance_pct === null ? "n/a" : g.btc_dominance_pct.toFixed(1) + "%";
   return "<main>" +
-    "<div class='appbar'><div class='brand'><span class='mark'>LB</span><span>Longtail <span class='acc'>Brief</span></span></div>" +
-    "<div class='appmeta'><span class='date'>" + esc(issue.date_long) + "</span><span>Generated " + esc(issue.generated_at_utc) + " UTC</span><a class='archlink' href='issues/'>Issue archive</a></div></div>" +
+    "<div class='kicker'>A daily market-story brief</div>" +
+    "<h1>Longtail Brief</h1>" +
+    "<div class='dateline'>" + esc(issue.date_long) + " · generated " + esc(issue.generated_at_utc) + " UTC</div>" +
+    "<div class='rule-accent'></div>" +
     "<div class='contest-band'><span>Built for the Long Tail Hackathon — CoinGecko API × Superteam Earn · Analytics, Data &amp; Media track</span></div>" +
-    "<h1 class='weather'>" + esc(issue.weather) + "</h1>" +
-    "<div class='statsband'>" + mktCell + solCell +
+    "<p class='weather'>" + esc(issue.weather) + "</p>" +
+    "<div class='statsband'>" + solCell +
       "<div class='scell'><span class='lab'>Total market cap</span><b>" + usd(g.total_mcap_usd) + "</b></div>" +
       "<div class='scell'><span class='lab'>24h volume</span><b>" + usd(g.total_volume_usd) + "</b></div>" +
       "<div class='scell'><span class='lab'>BTC dominance</span><b>" + btcDom + "</b></div>" +
     "</div>" +
-    "<section class='card'><h2><span class='no'>1</span>Category rotation</h2>" +
+    "<h2><span class='no'>1</span>Category rotation</h2>" +
     "<p class='lede'>Where market cap moved today, by CoinGecko category (" + cats.considered + " categories with at least " + usd(CATEGORY_MIN_MCAP) + " in market cap; smaller categories are excluded because their percentages are mostly noise).</p>" +
     "<div class='chart'>" + catChart + "</div>" +
     "<p class='subhead'>Gaining</p><div class='sheet'>" + catRows(cats.gainers) + "</div>" +
-    "<p class='subhead'>Losing</p><div class='sheet'>" + catRows(cats.losers) + "</div></section>" +
+    "<p class='subhead'>Losing</p><div class='sheet'>" + catRows(cats.losers) + "</div>" +
     mmSection +
-    "<section class='card'><h2><span class='no'>" + nMov + "</span>Top movers</h2>" +
+    "<h2><span class='no'>" + nMov + "</span>Top movers</h2>" +
     "<p class='lede'>The biggest 24h moves among liquid coins — the top " + mov.universe + " by market cap, filtered to at least " + usd(MOVER_MIN_VOLUME) + " in 24h volume (" + mov.considered + " coins qualified). Notes are computed from the figures themselves; Longtail Brief does not report causes it cannot see in the data.</p>" +
     "<div class='chart'>" + movChart + "</div>" +
     "<p class='subhead'>Gainers</p><div class='sheet'>" + moverRows(mov.gainers) + "</div>" +
-    "<p class='subhead'>Losers</p><div class='sheet'>" + moverRows(mov.losers) + "</div></section>" +
-    "<section class='card'><h2><span class='no'>" + nPool + "</span>Fresh pools on Solana</h2>" +
+    "<p class='subhead'>Losers</p><div class='sheet'>" + moverRows(mov.losers) + "</div>" +
+    "<h2><span class='no'>" + nPool + "</span>Fresh pools on Solana</h2>" +
     "<p class='lede'>The newest Solana DEX pools in the new-pool list, exactly as fetched — age, liquidity (reserve) and 24h volume. Brand-new pools are flagged as what they are.</p>" +
-    "<div class='tablewrap'><table><tr><th>Pool</th><th>Age at fetch</th><th class='num'>Liquidity (reserve)</th><th class='num'>Volume 24h</th></tr>" + poolRows(issue.pools) + "</table></div></section>" +
-    "<section class='card datacard'><h2><span class='no'>" + nNote + "</span>Data note</h2>" +
+    "<table><tr><th>Pool</th><th>Age at fetch</th><th class='num'>Liquidity (reserve)</th><th class='num'>Volume 24h</th></tr>" + poolRows(issue.pools) + "</table>" +
+    "<h2><span class='no'>" + nNote + "</span>Data note</h2>" +
     "<div class='datanote'><div class='eyebrow'>Data note</div>" +
     "<p>Category data route: " + esc(issue.category_route) + ". Fresh-pool data route: " + esc(issue.pools_route) + ". Keyless limitations: the new-pool list is page 1 only without an API key, and per-address onchain endpoints are not used. All figures come from the endpoints below; nothing is estimated or filled in. Notes are arithmetic on the fetched fields (turnover = 24h volume / market cap; move vs SOL = coin 24h change minus SOL's 24h change). MoneyMap is computed from the same GET /coins/categories response listed below — block size is the category's market cap and colour its market_cap_change_24h; it maps market-cap share and 24h movement only, not order flow.</p>" +
-    "<ul>" + sources + "</ul></div></section>" +
+    "<ul>" + sources + "</ul></div>" +
     "<footer>Longtail Brief · Data from CoinGecko API · Not financial advice — a story told by the numbers, nothing more.</footer>" +
   "</main>";
 }
@@ -737,12 +738,6 @@ async function run() {
   } finally { btn.disabled = false; }
 }
 document.addEventListener("DOMContentLoaded", () => {
-  if (window.gsap) {
-    try {
-      gsap.from(".site-hero > *", {y: 18, autoAlpha: 0, duration: .7, stagger: .08, ease: "power2.out", clearProps: "all"});
-      gsap.from(".site-sec", {y: 24, autoAlpha: 0, duration: .7, stagger: .12, ease: "power2.out", clearProps: "all", delay: .15});
-    } catch (e) {}
-  }
   $("go-btn").addEventListener("click", run);
   run();
 });

@@ -6,9 +6,8 @@ One chart type: a diverging horizontal bar chart for signed
 percentages (category rotation, top movers). Every row sits on a
 full-width track so the eye reads position, not just length; labels
 live in their own column, values are set in ink (never muted) at the
-bar's end, and a single zero rule anchors the scale. Colours are the
-brief's modern dashboard tones — a deep green and a muted brick red
-on soft neutral greys, set in the same sans stack as the pages.
+bar's end, and a single zero rule anchors the scale. Colours are
+restrained newspaper tones — a deep green and a muted brick red.
 """
 
 import html
@@ -22,12 +21,11 @@ TOP_PAD = 4
 
 POS = "#2f7a52"
 NEG = "#b0523f"
-AXIS = "#a3a099"
-GRID = "#e8e6e1"
-TRACK = "#f2f1ed"
-TEXT = "#25231e"
-FONT = ('"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, '
-        '"Noto Sans", "Helvetica Neue", Arial, sans-serif')
+AXIS = "#a2987f"
+GRID = "#e9e3d3"
+TRACK = "#f0ebdd"
+TEXT = "#2b2620"
+FONT = "Georgia, 'Times New Roman', serif"
 
 
 def _e(v):
@@ -35,10 +33,9 @@ def _e(v):
 
 
 def fit_label(label, max_px, font_size=13):
-    """Fit a chart label into max_px of the page sans at font_size.
+    """Fit a chart label into max_px of Georgia at font_size.
 
-    The sans stack averages ~0.53em per glyph for mixed-case text.
-    Labels
+    Georgia averages ~0.53em per glyph for mixed-case text. Labels
     that do not fit are cut at a word boundary and given an ellipsis;
     the caller adds a <title> with the full text. (Before this, the
     longest category name — 'Airdropped Tokens by NFT Projects' —
@@ -83,7 +80,7 @@ def hbar_chart(items, unit="%"):
             f"font-family='{FONT}'>{title}{_e(shown)}</text>")
         out.append(
             f"<rect x='{x:.1f}' y='{y}' width='{max(bw, 2):.1f}' "
-            f"height='{BAR_H}' fill='{color}' rx='4'/>")
+            f"height='{BAR_H}' fill='{color}' rx='3'/>")
         vx = zero_x + bw + 7 if v >= 0 else zero_x - bw - 7
         anchor = "start" if v >= 0 else "end"
         out.append(
@@ -109,7 +106,7 @@ def hbar_chart(items, unit="%"):
 
 MM_W = 720
 MM_H = 440
-MM_PAPER = "#ffffff"
+MM_PAPER = "#fdfcf8"
 
 
 def _mm_fill(change):
@@ -183,7 +180,7 @@ def moneymap_svg(blocks):
             f"<rect x='{x:.1f}' y='{y:.1f}' width='{max(w, 0):.1f}' "
             f"height='{max(h, 0):.1f}' fill='{fill}' "
             f"fill-opacity='{op:.2f}' stroke='{MM_PAPER}' "
-            f"stroke-width='2' rx='6'>"
+            f"stroke-width='1.5' rx='2'>"
             f"<title>{_e(it['name'])} — market cap "
             f"{_e(it['value_text'])}, {chg_txt} in 24h</title></rect>")
         if w >= 118 and h >= 42:
