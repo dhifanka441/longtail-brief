@@ -266,15 +266,6 @@
         <button class="go" id="go-btn" type="button">Generate today's brief</button>
         <span class="tool-status" id="tool-status"></span>
       </div>
-      <details class="keybox">
-        <summary>Have a CoinGecko API key? Use it here (optional)</summary>
-        <div class="krow">
-          <input type="text" id="key-input" spellcheck="false" autocomplete="off" placeholder="CoinGecko API key (Pro / Analyst)">
-          <button type="button" id="key-save">Save key</button>
-          <button type="button" id="key-clear">Remove</button>
-        </div>
-        <p>Stored only in this browser (localStorage) and sent only to CoinGecko. All four data routes already answer keyless; a key mainly raises the rate limit and unlocks deeper new-pool pages.</p>
-      </details>
     </div>
   </section>
 
@@ -305,7 +296,7 @@
 <div class="runrow"><code>GET /onchain/networks/solana/new_pools</code><span>Fresh pools on Solana: pool age, reserve, 24h volume, DEX (page 1). From a browser, CoinGecko's onchain list declines keyless calls, so the disclosed GeckoTerminal twin of the same list usually serves this section — the data note says which.</span></div>
 <div class="runrow"><code>Solana</code><span>Solana is the brief's home chain: its newest DEX pools are the third section, and SOL's move anchors the weather line and every mover note. The generator makes no direct RPC reads — declared in every brief.</span></div>
     </div>
-    <div class="keynote"><b>Keyless today, more with the key.</b> The classic endpoints answer keyless from a browser; the new-pool list is page 1 only and per-address onchain endpoints are unavailable keyless — every brief declares that limit in its data note. A pasted Analyst key raises the rate limit and unlocks deeper pool pages.</div>
+    <div class="keynote"><b>Keyless in the browser.</b> This page never asks for a key: the classic endpoints answer keyless from a browser; the new-pool list is page 1 only and per-address onchain endpoints are unavailable keyless — every brief declares that limit in its data note. The command-line engine in the repo (see README) can use a key from its .env file to raise the rate limit and unlock deeper pool pages.</div>
   </section>
 
   <footer class="site-foot">
@@ -320,13 +311,12 @@
    the visitor's browser on every load / regeneration — nothing is
    stored. The Python engine is the reference implementation. */
 const CG_PUBLIC = "https://api.coingecko.com/api/v3";
-const CG_PRO = "https://pro-api.coingecko.com/api/v3";
 const GT_BASE = "https://api.geckoterminal.com/api/v2";
 const CATEGORY_MIN_MCAP = 100000000;
 const MOVER_MIN_VOLUME = 1000000;
 const TOP_N = 5;
 
-const S = {sources: [], key: ""};
+const S = {sources: []};
 class CGError extends Error { constructor(status, url, body) { super("HTTP " + status + " for " + url + ": " + String(body).slice(0, 200)); this.status = status; this.url = url; } }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const nowISO = () => new Date().toISOString().replace(/\.\d+Z$/, "Z");
@@ -375,10 +365,6 @@ async function jget(url, kind, headers) {
 }
 async function cg(path, params) {
   const qs = params ? "?" + new URLSearchParams(params).toString() : "";
-  if (S.key) {
-    try { return await jget(CG_PRO + path + qs, "coingecko_api", {"x-cg-pro-api-key": S.key}); }
-    catch (e) { /* fall through to the keyless public route */ }
-  }
   return await jget(CG_PUBLIC + path + qs, "coingecko_api");
 }
 const gt = (path, params) => jget(GT_BASE + path + (params ? "?" + new URLSearchParams(params).toString() : ""), "geckoterminal_public");
@@ -648,15 +634,6 @@ async function run() {
   } finally { btn.disabled = false; }
 }
 document.addEventListener("DOMContentLoaded", () => {
-  const params = new URLSearchParams(location.search);
-  S.key = params.get("key") || localStorage.getItem("cg_api_key") || "";
-  if (S.key) $("key-input").value = S.key;
-  $("key-save").addEventListener("click", () => {
-    S.key = $("key-input").value.trim();
-    if (S.key) localStorage.setItem("cg_api_key", S.key); else localStorage.removeItem("cg_api_key");
-    setStatus(S.key ? "API key saved in this browser. Regenerate to use it." : "API key removed.");
-  });
-  $("key-clear").addEventListener("click", () => { S.key = ""; $("key-input").value = ""; localStorage.removeItem("cg_api_key"); setStatus("API key removed."); });
   $("go-btn").addEventListener("click", run);
   run();
 });
