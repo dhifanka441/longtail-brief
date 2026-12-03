@@ -18,6 +18,7 @@ from datetime import datetime, timezone
 CATEGORY_MIN_MCAP = 100_000_000
 MOVER_MIN_VOLUME = 1_000_000
 TOP_N = 5
+MONEYMAP_TOP_N = 20
 
 
 def _f(v):
@@ -167,6 +168,30 @@ def gather(client):
     cat_losers = cats_sorted[:TOP_N]
     cat_gainers = list(reversed(cats_sorted[-TOP_N:]))
 
+    # --- MoneyMap -------------------------------------------------------
+    # Where the money sits across the same >= $100M category universe:
+    # the MONEYMAP_TOP_N largest categories by market cap, plus one
+    # aggregate block for the rest (summed market cap, market-cap-
+    # weighted 24h change). Computed ONLY from the fetched
+    # /coins/categories fields (market_cap, market_cap_change_24h).
+    by_mcap = sorted(cats, key=lambda c: c["market_cap"], reverse=True)
+    mm_blocks = [{"name": c["name"], "market_cap": c["market_cap"],
+                  "change_24h": c["change_24h"], "aggregate": False}
+                 for c in by_mcap[:MONEYMAP_TOP_N]]
+    rest = by_mcap[MONEYMAP_TOP_N:]
+    if rest:
+        rest_mcap = sum(c["market_cap"] for c in rest)
+        rest_change = (sum(c["market_cap"] * c["change_24h"]
+                           for c in rest) / rest_mcap
+                       if rest_mcap else None)
+        mm_blocks.append({
+            "name": f"All other categories ({len(rest)} more)",
+            "market_cap": rest_mcap, "change_24h": rest_change,
+            "aggregate": True})
+    moneymap = {"blocks": mm_blocks,
+                "total_mcap": sum(c["market_cap"] for c in cats),
+                "considered": len(cats), "shown": len(mm_blocks)}
+
     # --- top movers ----------------------------------------------------
     liquid = [c for c in coins
               if c["pct_24h"] is not None
@@ -211,6 +236,7 @@ def gather(client):
         "categories": {"gainers": cat_gainers, "losers": cat_losers,
                        "considered": len(cats),
                        "min_mcap": CATEGORY_MIN_MCAP},
+        "moneymap": moneymap,
         "movers": {"gainers": gainers, "losers": losers,
                    "considered": len(liquid),
                    "universe": len(coins),

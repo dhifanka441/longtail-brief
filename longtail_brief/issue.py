@@ -9,7 +9,7 @@ fetch timestamps recorded by the client.
 
 import html
 
-from .charts import hbar_chart
+from .charts import hbar_chart, moneymap_svg
 from .gather import CATEGORY_MIN_MCAP, MOVER_MIN_VOLUME
 
 SANS = ("\"Inter\", \"SF Pro Text\", -apple-system, \"Segoe UI\", "
@@ -34,6 +34,13 @@ CSS = """
     font-family:__SANS__; letter-spacing:.02em;
     border-bottom:3px solid #2b2620; padding-bottom:15px; }
   .rule-accent { height:1px; background:#b3402e; margin-top:3px; }
+  .contest-band { text-align:center; margin:20px 0 0; }
+  .contest-band span { display:inline-block; font-family:__SANS__;
+    font-size:.72rem; font-weight:700; letter-spacing:.05em;
+    color:#b3402e; background:#f8ede8; border:1px solid #e2c2b4;
+    border-radius:999px; padding:7px 16px; }
+  .mm-legend { font-family:__SANS__; font-size:.78rem; color:#7a7264;
+    margin:2px 0 0; }
   .weather { font-size:1.58rem; line-height:1.42; text-align:left;
     margin:30px 2px 20px; padding-left:22px; font-style:italic;
     border-left:3px solid #b3402e; }
@@ -130,7 +137,7 @@ def _usd(x):
     if x >= 1_000_000:
         return f"${x/1_000_000:,.1f}M"
     if x >= 1_000:
-        return f"${x/1_000:,.0f}"
+        return f"${x:,.0f}"
     return f"${x:,.2f}"
 
 
@@ -211,6 +218,31 @@ def render_issue(issue):
         f"{_e(s['fetched_at_utc'])} UTC"
         f"{' (served from local cache)' if s.get('from_cache') else ''}"
         f"</li>" for s in issue["sources"])
+    mm = issue.get("moneymap") or {}
+    mm_section = ""
+    n_mov, n_pool, n_note = 2, 3, 4
+    if mm.get("blocks"):
+        n_mov, n_pool, n_note = 3, 4, 5
+        mm_svg = moneymap_svg(
+            [dict(b, value_text=_usd(b["market_cap"]))
+             for b in mm["blocks"]])
+        mm_section = f"""
+  <h2><span class="no">2</span>MoneyMap</h2>
+  <p class="lede">MoneyMap — where the money sits, and which way it
+    moved in the last 24 hours. Each block is one CoinGecko category:
+    its size is the category's market cap, its colour the category's
+    24h market-cap change (green up, red down, deeper colour for a
+    bigger move, the scale capping at a 10% move). The map shows the
+    largest categories of the {mm['considered']} with at least
+    {_usd(CATEGORY_MIN_MCAP)} in market cap; the last block sums all
+    the others (its change is their market-cap-weighted average).
+    Categories overlap — one coin can belong to several — so read
+    the map as a comparison of category sizes, not slices of one
+    pie. It maps market-cap share and 24h movement only; it is not
+    order-flow data.</p>
+  <div class="chart">{mm_svg}</div>
+  <p class="mm-legend">Block size = market cap · colour = 24h
+    market-cap change · hover any block for its figures.</p>"""
     sol_cell = ""
     if sol:
         sol_cell = (f"<div class='scell'><span class='lab'>SOL</span>"
@@ -234,6 +266,9 @@ def render_issue(issue):
   <div class="dateline">{_e(issue['date_long'])} · generated
     {_e(issue['generated_at_utc'])} UTC</div>
   <div class="rule-accent"></div>
+  <div class="contest-band"><span>Built for the Long Tail
+    Hackathon — CoinGecko API × Superteam Earn · Analytics, Data
+    &amp; Media track</span></div>
 
   <p class="weather">{_e(issue['weather'])}</p>
   <div class="statsband">{sol_cell}
@@ -255,8 +290,8 @@ def render_issue(issue):
   <div class="sheet">{_cat_rows(cats['gainers'])}</div>
   <p class="subhead">Losing</p>
   <div class="sheet">{_cat_rows(cats['losers'])}</div>
-
-  <h2><span class="no">2</span>Top movers</h2>
+{mm_section}
+  <h2><span class="no">{n_mov}</span>Top movers</h2>
   <p class="lede">The biggest 24h moves among liquid coins — the top
     {mov['universe']} by market cap, filtered to at least
     {_usd(MOVER_MIN_VOLUME)} in 24h volume ({mov['considered']} coins
@@ -268,7 +303,7 @@ def render_issue(issue):
   <p class="subhead">Losers</p>
   <div class="sheet">{_mover_rows(mov['losers'])}</div>
 
-  <h2><span class="no">3</span>Fresh pools on Solana</h2>
+  <h2><span class="no">{n_pool}</span>Fresh pools on Solana</h2>
   <p class="lede">The newest Solana DEX pools in CoinGecko's new-pool
     list, exactly as fetched — age, liquidity (reserve) and 24h
     volume. Brand-new pools are flagged as what they are.</p>
@@ -279,7 +314,7 @@ def render_issue(issue):
     {_pool_rows(issue['pools'])}
   </table>
 
-  <h2><span class="no">4</span>Data note</h2>
+  <h2><span class="no">{n_note}</span>Data note</h2>
   <div class="datanote">
     <div class="eyebrow">Data note</div>
     <p>Category data route: {_e(issue['category_route'])}.
@@ -288,7 +323,10 @@ def render_issue(issue):
     figures come from the endpoints below; nothing is estimated or
     filled in. Notes are arithmetic on the fetched fields (turnover =
     24h volume / market cap; move vs SOL = coin 24h change minus
-    SOL's 24h change).</p>
+    SOL's 24h change). MoneyMap is computed from the same
+    GET /coins/categories response listed below — block size is the
+    category's market cap and colour its market_cap_change_24h; it
+    maps market-cap share and 24h movement only, not order flow.</p>
     <ul>{sources}</ul>
   </div>
 
@@ -319,6 +357,9 @@ def render_index(dates):
   <h1>Longtail Brief</h1>
   <div class="dateline">All issues, newest first</div>
   <div class="rule-accent"></div>
+  <div class="contest-band"><span>Built for the Long Tail
+    Hackathon — CoinGecko API × Superteam Earn · Analytics, Data
+    &amp; Media track</span></div>
   <ol>{items}</ol>
   <footer>Longtail Brief · Data from CoinGecko API</footer>
 </main>

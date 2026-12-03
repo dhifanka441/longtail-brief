@@ -4,7 +4,7 @@ Longtail Brief generates a **daily market-story brief**: one run
 produces one dated HTML "issue" that reads like a story a reader
 would share — what the numbers *mean*, not a research terminal.
 
-Each issue has four parts:
+Each issue has five parts:
 
 1. **Masthead + market weather** — one line computed from the total
    market and SOL's 24h move ("The market rose …; SOL did …").
@@ -12,12 +12,19 @@ Each issue has four parts:
    categories by 24h market-cap change (categories ≥ $100M market
    cap only), with an inline SVG bar chart and a turnover note where
    the data supports one.
-3. **Top movers** — the biggest 24h gainers and losers among liquid
+3. **MoneyMap** — a server-rendered SVG treemap of the same
+   category universe: each block's size is the category's market
+   cap and its colour the category's 24h market-cap change, with
+   the remaining categories summed into one aggregate block. It
+   maps market-cap share and 24h movement only — computed solely
+   from the `/coins/categories` fields, it is not order-flow data,
+   and the page says so.
+4. **Top movers** — the biggest 24h gainers and losers among liquid
    coins (top 250 by market cap, ≥ $1M 24h volume), each with a
    one-line "what the numbers mean" note **computed** from the data:
    turnover (24h volume / market cap), the move relative to SOL, and
    size context. No news, no catalysts, no invented reasons.
-4. **Fresh pools on Solana** — the newest Solana DEX pools, with age
+5. **Fresh pools on Solana** — the newest Solana DEX pools, with age
    at fetch time, liquidity and 24h volume exactly as fetched, and
    minutes-old near-zero-liquidity pools flagged plainly as such.
 

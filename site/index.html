@@ -42,6 +42,10 @@
   .site-ticker b { color: #2b2620; font-weight: 650; }
   .site-snap { display: inline-block; margin: 26px 0 0; font-size: .78rem; font-weight: 600;
     color: #b3402e; border: 1px solid #d5cdb8; border-radius: 999px; padding: 6px 14px; }
+  .contest-band { display: inline-block; margin: 26px 0 0;
+    font-size: .78rem; font-weight: 700; letter-spacing: .04em;
+    color: #b3402e; background: #f8ede8; border: 1px solid #e2c2b4;
+    border-radius: 999px; padding: 8px 18px; }
   .site-note { font-size: .82rem; color: #7a7264; line-height: 1.6; margin: 12px 0 0; max-width: 46em; }
   .site-sec { padding: 56px 0 0; }
   .site-sec-h { font-size: .78rem; font-weight: 750; letter-spacing: .17em;
@@ -93,6 +97,13 @@
     font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif; letter-spacing:.02em;
     border-bottom:3px solid #2b2620; padding-bottom:15px; }
 .rs .rule-accent { height:1px; background:#b3402e; margin-top:3px; }
+.rs .contest-band { text-align:center; margin:20px 0 0; }
+.rs .contest-band span { display:inline-block; font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size:.72rem; font-weight:700; letter-spacing:.05em;
+    color:#b3402e; background:#f8ede8; border:1px solid #e2c2b4;
+    border-radius:999px; padding:7px 16px; }
+.rs .mm-legend { font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif; font-size:.78rem; color:#7a7264;
+    margin:2px 0 0; }
 .rs .weather { font-size:1.58rem; line-height:1.42; text-align:left;
     margin:30px 2px 20px; padding-left:22px; font-style:italic;
     border-left:3px solid #b3402e; }
@@ -249,6 +260,7 @@
     <a class="site-brand" href="./">Longtail <i>Brief</i></a>
     <nav class="site-nav">
       <a href="#demo">Today's brief</a>
+      <a href="issues/">Issue archive</a>
       <a href="#how">How it works</a>
       <a href="https://github.com/dhifanka441/longtail-brief">GitHub</a>
       <a href="https://superteam.fun/earn">Long Tail hackathon</a>
@@ -258,7 +270,8 @@
   <section class="site-hero">
     <p class="site-kicker">Live tool · Analytics, Data &amp; Media track</p>
     <h1 class="site-h1">The market, told as<br><span class="acc">a daily story.</span></h1>
-    <p class="site-lede">Longtail Brief generates one brief per run: what the numbers mean, not a research terminal. Market weather, category rotation, top movers with notes computed from the data, and the newest pools on Solana — generated <b>live, right here in your browser</b>, every time you open or regenerate this page. It publishes no news and never invents a reason for a move.</p>
+    <p class="site-lede">Longtail Brief generates one brief per run: what the numbers mean, not a research terminal. Market weather, category rotation, a MoneyMap of where the money sits, top movers with notes computed from the data, and the newest pools on Solana — generated <b>live, right here in your browser</b>, every time you open or regenerate this page. It publishes no news and never invents a reason for a move.</p>
+    <div><span class="contest-band">Built for the Long Tail Hackathon — CoinGecko API × Superteam Earn · Analytics, Data &amp; Media track</span></div>
 
     <div class="tool">
       <p class="intro">Today's brief is computed from live CoinGecko data the moment this page loads — nothing is stored or pre-written. Read it below, or regenerate it for a fresher fetch.</p>
@@ -301,7 +314,7 @@
 
   <footer class="site-foot">
     <span>Built for the CoinGecko Long Tail hackathon. Data by CoinGecko API. Not investment advice.</span>
-    <span><a href="https://github.com/dhifanka441/longtail-brief">GitHub</a> · <a href="https://superteam.fun/earn">Long Tail hackathon</a></span>
+    <span><a href="issues/">Issue archive</a> · <a href="https://github.com/dhifanka441/longtail-brief">GitHub</a> · <a href="https://superteam.fun/earn">Long Tail hackathon</a></span>
   </footer>
 </div>
 <script>"use strict";
@@ -315,6 +328,7 @@ const GT_BASE = "https://api.geckoterminal.com/api/v2";
 const CATEGORY_MIN_MCAP = 100000000;
 const MOVER_MIN_VOLUME = 1000000;
 const TOP_N = 5;
+const MONEYMAP_TOP_N = 20;
 
 const S = {sources: []};
 class CGError extends Error { constructor(status, url, body) { super("HTTP " + status + " for " + url + ": " + String(body).slice(0, 200)); this.status = status; this.url = url; } }
@@ -471,6 +485,16 @@ async function gather() {
   const catLosers = catsSorted.slice(0, TOP_N);
   const catGainers = catsSorted.slice(-TOP_N).reverse();
 
+  const byMcap = cats.slice().sort((a, b) => b.market_cap - a.market_cap);
+  const mmBlocks = byMcap.slice(0, MONEYMAP_TOP_N).map(c => ({name: c.name, market_cap: c.market_cap, change_24h: c.change_24h, aggregate: false}));
+  const restCats = byMcap.slice(MONEYMAP_TOP_N);
+  if (restCats.length) {
+    const restMcap = restCats.reduce((s, c) => s + c.market_cap, 0);
+    const restChange = restMcap ? restCats.reduce((s, c) => s + c.market_cap * c.change_24h, 0) / restMcap : null;
+    mmBlocks.push({name: "All other categories (" + restCats.length + " more)", market_cap: restMcap, change_24h: restChange, aggregate: true});
+  }
+  const moneymap = {blocks: mmBlocks, total_mcap: cats.reduce((s, c) => s + c.market_cap, 0), considered: cats.length, shown: mmBlocks.length};
+
   const liquid = coins.filter(c => c.pct_24h !== null && (c.total_volume || 0) >= MOVER_MIN_VOLUME && c.market_cap !== null);
   const byPct = liquid.slice().sort((a, b) => a.pct_24h - b.pct_24h);
   const losers = byPct.slice(0, TOP_N);
@@ -504,6 +528,7 @@ async function gather() {
     global: {mcap_change_24h_pct: globalChange, total_mcap_usd: totalMcap, total_volume_usd: totalVol, btc_dominance_pct: btcDom},
     sol,
     categories: {gainers: catGainers, losers: catLosers, considered: cats.length, min_mcap: CATEGORY_MIN_MCAP},
+    moneymap,
     movers: {gainers, losers, considered: liquid.length, universe: coins.length, min_volume: MOVER_MIN_VOLUME},
     pools,
     category_route: "GET /coins/categories (verified keyless from a browser, HTTP 200; no fallback in use)",
@@ -512,7 +537,15 @@ async function gather() {
   };
 }
 
-/* ---- charts (mirrors charts.py hbar_chart) ---- */
+/* ---- charts (mirrors charts.py) ---- */
+function fitLabel(label, maxPx, fontSize) {
+  fontSize = fontSize || 13;
+  const budget = Math.floor(maxPx / (fontSize * 0.53));
+  if (label.length <= budget) return label;
+  let cut = label.slice(0, budget - 1);
+  if (cut.includes(" ")) cut = cut.slice(0, cut.lastIndexOf(" "));
+  return cut + "…";
+}
 function hbarChart(items, unit) {
   unit = unit || "%";
   if (!items.length) return "<p class='muted'>No data.</p>";
@@ -533,7 +566,9 @@ function hbarChart(items, unit) {
     const bw = Math.abs(v) / maxAbs * (plotW / 2);
     const x = v >= 0 ? zeroX : zeroX - bw;
     const color = v >= 0 ? POS : NEG;
-    out.push("<text x='" + (LABEL_W - 10) + "' y='" + (y + BAR_H * 0.71).toFixed(0) + "' text-anchor='end' font-size='13' fill='" + TEXT + "' font-family='" + FONT + "'>" + esc(label) + "</text>");
+    const shownLabel = fitLabel(label, LABEL_W - 14);
+    const labelTitle = shownLabel !== label ? "<title>" + esc(label) + "</title>" : "";
+    out.push("<text x='" + (LABEL_W - 10) + "' y='" + (y + BAR_H * 0.71).toFixed(0) + "' text-anchor='end' font-size='13' fill='" + TEXT + "' font-family='" + FONT + "'>" + labelTitle + esc(shownLabel) + "</text>");
     out.push("<rect x='" + x.toFixed(1) + "' y='" + y + "' width='" + Math.max(bw, 2).toFixed(1) + "' height='" + BAR_H + "' fill='" + color + "' rx='3'/>");
     const vx = v >= 0 ? zeroX + bw + 7 : zeroX - bw - 7;
     const anchor = v >= 0 ? "start" : "end";
@@ -541,6 +576,63 @@ function hbarChart(items, unit) {
     y += BAR_H + GAP;
   }
   out.push("<line x1='" + zeroX.toFixed(0) + "' y1='0' x2='" + zeroX.toFixed(0) + "' y2='" + height + "' stroke='" + AXIS + "' stroke-width='1.5'/>");
+  out.push("</svg>");
+  return out.join("");
+}
+
+/* MoneyMap — squarified treemap of categories (mirrors charts.py
+   moneymap_svg): block area = market cap, colour = 24h change. */
+function moneymapSvg(blocks) {
+  const MM_W = 720, MM_H = 440, PAPER = "#fdfcf8";
+  const POS = "#2f7a52", NEG = "#b0523f", AXIS = "#a2987f", TEXT = "#2b2620";
+  const FONT = "Georgia, 'Times New Roman', serif";
+  blocks = blocks.filter(b => (b.market_cap || 0) > 0);
+  if (!blocks.length) return "<p class='muted'>No data.</p>";
+  const total = blocks.reduce((s, b) => s + b.market_cap, 0);
+  const scale = (MM_W * MM_H) / total;
+  const items = blocks.map(b => Object.assign({}, b, {area: b.market_cap * scale}))
+    .sort((a, b) => b.area - a.area);
+  const rects = [];
+  (function squarify(list, x, y, w, h) {
+    if (!list.length || w <= 0 || h <= 0) return;
+    if (list.length === 1) { rects.push([list[0], x, y, w, h]); return; }
+    const vertical = w >= h, side = vertical ? h : w;
+    const worst = row => {
+      const s = row.reduce((a, i) => a + i.area, 0);
+      if (s <= 0) return Infinity;
+      const mx = Math.max.apply(null, row.map(i => i.area));
+      const mn = Math.min.apply(null, row.map(i => i.area));
+      return Math.max(side * side * mx / (s * s), (s * s) / (side * side * mn));
+    };
+    const row = [list[0]]; const rest = list.slice(1);
+    while (rest.length && worst(row.concat([rest[0]])) <= worst(row)) row.push(rest.shift());
+    const rowArea = row.reduce((a, i) => a + i.area, 0);
+    if (vertical) {
+      const band = rowArea / h; let cy = y;
+      for (const it of row) { const ih = it.area / band; rects.push([it, x, cy, band, ih]); cy += ih; }
+      squarify(rest, x + band, y, w - band, h);
+    } else {
+      const band = rowArea / w; let cx = x;
+      for (const it of row) { const iw = it.area / band; rects.push([it, cx, y, iw, band]); cx += iw; }
+      squarify(rest, x, y + band, w, h - band);
+    }
+  })(items, 0, 0, MM_W, MM_H);
+  const out = ["<svg viewBox='0 0 " + MM_W + " " + MM_H + "' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'>"];
+  for (const [it, x, y, w, h] of rects) {
+    const chg = it.change_24h;
+    let fill, op;
+    if (chg === null || chg === undefined) { fill = AXIS; op = 0.25; }
+    else { const t = Math.min(Math.abs(chg) / 10.0, 1.0); fill = chg >= 0 ? POS : NEG; op = 0.16 + 0.56 * t; }
+    const chgTxt = (chg === null || chg === undefined) ? "n/a" : (chg >= 0 ? "+" : "") + chg.toFixed(1) + "%";
+    const valTxt = usd(it.market_cap);
+    out.push("<rect x='" + x.toFixed(1) + "' y='" + y.toFixed(1) + "' width='" + Math.max(w, 0).toFixed(1) + "' height='" + Math.max(h, 0).toFixed(1) + "' fill='" + fill + "' fill-opacity='" + op.toFixed(2) + "' stroke='" + PAPER + "' stroke-width='1.5' rx='2'><title>" + esc(it.name) + " — market cap " + esc(valTxt) + ", " + chgTxt + " in 24h</title></rect>");
+    if (w >= 118 && h >= 42) {
+      out.push("<text x='" + (x + 7).toFixed(1) + "' y='" + (y + 17).toFixed(1) + "' font-size='12' font-weight='bold' fill='" + TEXT + "' font-family='" + FONT + "'>" + esc(fitLabel(it.name, w - 14, 12)) + "</text>");
+      out.push("<text x='" + (x + 7).toFixed(1) + "' y='" + (y + 33).toFixed(1) + "' font-size='11' fill='" + TEXT + "' style='font-variant-numeric: tabular-nums' font-family='" + FONT + "'>" + chgTxt + " · " + esc(valTxt) + "</text>");
+    } else if (w >= 66 && h >= 26) {
+      out.push("<text x='" + (x + 5).toFixed(1) + "' y='" + (y + 15).toFixed(1) + "' font-size='11' font-weight='bold' fill='" + TEXT + "' font-family='" + FONT + "'>" + esc(fitLabel(it.name, w - 10, 11)) + "</text>");
+    }
+  }
   out.push("</svg>");
   return out.join("");
 }
@@ -575,6 +667,16 @@ function renderIssue(issue) {
   const movChart = hbarChart(movItems);
   const sources = issue.sources.map(s =>
     "<li><code>" + esc(s.url) + "</code> — fetched " + esc(s.fetched_at_utc) + " UTC" + (s.from_cache ? " (served from local cache)" : "") + "</li>").join("");
+  const mm = issue.moneymap || {};
+  const hasMM = mm.blocks && mm.blocks.length;
+  const nMov = hasMM ? 3 : 2, nPool = hasMM ? 4 : 3, nNote = hasMM ? 5 : 4;
+  let mmSection = "";
+  if (hasMM) {
+    mmSection = "<h2><span class='no'>2</span>MoneyMap</h2>" +
+      "<p class='lede'>MoneyMap — where the money sits, and which way it moved in the last 24 hours. Each block is one CoinGecko category: its size is the category's market cap, its colour the category's 24h market-cap change (green up, red down, deeper colour for a bigger move, the scale capping at a 10% move). The map shows the largest categories of the " + mm.considered + " with at least " + usd(CATEGORY_MIN_MCAP) + " in market cap; the last block sums all the others (its change is their market-cap-weighted average). Categories overlap — one coin can belong to several — so read the map as a comparison of category sizes, not slices of one pie. It maps market-cap share and 24h movement only; it is not order-flow data.</p>" +
+      "<div class='chart'>" + moneymapSvg(mm.blocks) + "</div>" +
+      "<p class='mm-legend'>Block size = market cap · colour = 24h market-cap change · hover any block for its figures.</p>";
+  }
   let solCell = "";
   if (sol) solCell = "<div class='scell'><span class='lab'>SOL</span><b>" + usd(sol.price) + "</b><span class='sub2'>" + pct1(sol.pct_24h) + " in 24h</span></div>";
   const btcDom = g.btc_dominance_pct === null ? "n/a" : g.btc_dominance_pct.toFixed(1) + "%";
@@ -583,6 +685,7 @@ function renderIssue(issue) {
     "<h1>Longtail Brief</h1>" +
     "<div class='dateline'>" + esc(issue.date_long) + " · generated " + esc(issue.generated_at_utc) + " UTC</div>" +
     "<div class='rule-accent'></div>" +
+    "<div class='contest-band'><span>Built for the Long Tail Hackathon — CoinGecko API × Superteam Earn · Analytics, Data &amp; Media track</span></div>" +
     "<p class='weather'>" + esc(issue.weather) + "</p>" +
     "<div class='statsband'>" + solCell +
       "<div class='scell'><span class='lab'>Total market cap</span><b>" + usd(g.total_mcap_usd) + "</b></div>" +
@@ -594,17 +697,18 @@ function renderIssue(issue) {
     "<div class='chart'>" + catChart + "</div>" +
     "<p class='subhead'>Gaining</p><div class='sheet'>" + catRows(cats.gainers) + "</div>" +
     "<p class='subhead'>Losing</p><div class='sheet'>" + catRows(cats.losers) + "</div>" +
-    "<h2><span class='no'>2</span>Top movers</h2>" +
+    mmSection +
+    "<h2><span class='no'>" + nMov + "</span>Top movers</h2>" +
     "<p class='lede'>The biggest 24h moves among liquid coins — the top " + mov.universe + " by market cap, filtered to at least " + usd(MOVER_MIN_VOLUME) + " in 24h volume (" + mov.considered + " coins qualified). Notes are computed from the figures themselves; Longtail Brief does not report causes it cannot see in the data.</p>" +
     "<div class='chart'>" + movChart + "</div>" +
     "<p class='subhead'>Gainers</p><div class='sheet'>" + moverRows(mov.gainers) + "</div>" +
     "<p class='subhead'>Losers</p><div class='sheet'>" + moverRows(mov.losers) + "</div>" +
-    "<h2><span class='no'>3</span>Fresh pools on Solana</h2>" +
+    "<h2><span class='no'>" + nPool + "</span>Fresh pools on Solana</h2>" +
     "<p class='lede'>The newest Solana DEX pools in the new-pool list, exactly as fetched — age, liquidity (reserve) and 24h volume. Brand-new pools are flagged as what they are.</p>" +
     "<table><tr><th>Pool</th><th>Age at fetch</th><th class='num'>Liquidity (reserve)</th><th class='num'>Volume 24h</th></tr>" + poolRows(issue.pools) + "</table>" +
-    "<h2><span class='no'>4</span>Data note</h2>" +
+    "<h2><span class='no'>" + nNote + "</span>Data note</h2>" +
     "<div class='datanote'><div class='eyebrow'>Data note</div>" +
-    "<p>Category data route: " + esc(issue.category_route) + ". Fresh-pool data route: " + esc(issue.pools_route) + ". Keyless limitations: the new-pool list is page 1 only without an API key, and per-address onchain endpoints are not used. All figures come from the endpoints below; nothing is estimated or filled in. Notes are arithmetic on the fetched fields (turnover = 24h volume / market cap; move vs SOL = coin 24h change minus SOL's 24h change).</p>" +
+    "<p>Category data route: " + esc(issue.category_route) + ". Fresh-pool data route: " + esc(issue.pools_route) + ". Keyless limitations: the new-pool list is page 1 only without an API key, and per-address onchain endpoints are not used. All figures come from the endpoints below; nothing is estimated or filled in. Notes are arithmetic on the fetched fields (turnover = 24h volume / market cap; move vs SOL = coin 24h change minus SOL's 24h change). MoneyMap is computed from the same GET /coins/categories response listed below — block size is the category's market cap and colour its market_cap_change_24h; it maps market-cap share and 24h movement only, not order flow.</p>" +
     "<ul>" + sources + "</ul></div>" +
     "<footer>Longtail Brief · Data from CoinGecko API · Not financial advice — a story told by the numbers, nothing more.</footer>" +
   "</main>";
