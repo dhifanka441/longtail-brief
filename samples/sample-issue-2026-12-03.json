@@ -1,0 +1,390 @@
+{
+  "date": "2026-12-03",
+  "date_long": "Thursday, 03 December 2026",
+  "generated_at_utc": "2026-12-03T00:37:16Z",
+  "weather": "The market fell 3.5% today; SOL did -2.3% — ahead of the market.",
+  "global": {
+    "mcap_change_24h_pct": -3.4571283083826136,
+    "total_mcap_usd": 2062633624441.0847,
+    "total_volume_usd": 60639067339.98913,
+    "btc_dominance_pct": 57.60325192380501
+  },
+  "sol": {
+    "id": "solana",
+    "symbol": "SOL",
+    "name": "Solana",
+    "price": 70.69,
+    "market_cap": 41896490660.0,
+    "total_volume": 2404517936.0,
+    "pct_24h": -2.30383,
+    "rank": 7
+  },
+  "categories": {
+    "gainers": [
+      {
+        "name": "CHF Stablecoin",
+        "market_cap": 133547686.4933464,
+        "change_24h": 56.05974606319217,
+        "volume_24h": 644515.8829625424,
+        "note": "Turnover 0.5% of market cap traded in 24h (quiet for a category this size)."
+      },
+      {
+        "name": "Gaming Marketplace",
+        "market_cap": 125347252.54037449,
+        "change_24h": 9.888181714180853,
+        "volume_24h": 9990974.221350746,
+        "note": "Turnover 8.0% of market cap traded in 24h (normal for a category this size)."
+      },
+      {
+        "name": "Wojak-Themed",
+        "market_cap": 125138597.51394635,
+        "change_24h": 8.251375875498432,
+        "volume_24h": 3829371.366397916,
+        "note": "Turnover 3.1% of market cap traded in 24h (normal for a category this size)."
+      },
+      {
+        "name": "Robinhood Chain Meme",
+        "market_cap": 178187682.77483428,
+        "change_24h": 6.747679702884208,
+        "volume_24h": 62986010.04445516,
+        "note": "Turnover 35.3% of market cap traded in 24h (busy for a category this size)."
+      },
+      {
+        "name": "BONK.fun Ecosystem",
+        "market_cap": 105200429.88819703,
+        "change_24h": 5.61846523764872,
+        "volume_24h": 15363452.333381128,
+        "note": "Turnover 14.6% of market cap traded in 24h (busy for a category this size)."
+      }
+    ],
+    "losers": [
+      {
+        "name": "Crypto-Backed Tokens",
+        "market_cap": 283426464.17316085,
+        "change_24h": -17.39650503027228,
+        "volume_24h": 1430407203.4283109,
+        "note": "Turnover 504.7% of market cap traded in 24h (busy for a category this size)."
+      },
+      {
+        "name": "Buidlpad Launchpad",
+        "market_cap": 369539844.72090226,
+        "change_24h": -6.8485879721769924,
+        "volume_24h": 72141672.92781664,
+        "note": "Turnover 19.5% of market cap traded in 24h (busy for a category this size)."
+      },
+      {
+        "name": "Gaming Governance Token",
+        "market_cap": 280346176.0239292,
+        "change_24h": -5.913366087795192,
+        "volume_24h": 129506063.8798144,
+        "note": "Turnover 46.2% of market cap traded in 24h (busy for a category this size)."
+      },
+      {
+        "name": "Zero Knowledge (ZK)",
+        "market_cap": 16404383509.13445,
+        "change_24h": -5.734953845954105,
+        "volume_24h": 789078885.9963098,
+        "note": "Turnover 4.8% of market cap traded in 24h (normal for a category this size)."
+      },
+      {
+        "name": "Quantum-Resistant",
+        "market_cap": 15228993950.802368,
+        "change_24h": -5.563773811116676,
+        "volume_24h": 704255004.8299606,
+        "note": "Turnover 4.6% of market cap traded in 24h (normal for a category this size)."
+      }
+    ],
+    "considered": 203,
+    "min_mcap": 100000000
+  },
+  "movers": {
+    "gainers": [
+      {
+        "id": "ritual",
+        "symbol": "RITUAL",
+        "name": "Ritual",
+        "price": 0.263664,
+        "market_cap": 474595314.0,
+        "total_volume": 291105110.0,
+        "pct_24h": 1057.41938,
+        "rank": 100,
+        "note": "turnover 61.3% of its market cap in 24h (busy); it moved 1059.7 points beyond SOL's -2.3%, so most of the move is its own; a smaller cap (under $1B), where moves this size are more common."
+      },
+      {
+        "id": "evaa-protocol",
+        "symbol": "EVAA",
+        "name": "EVAA Protocol",
+        "price": 17.84,
+        "market_cap": 118069516.0,
+        "total_volume": 77198600.0,
+        "pct_24h": 25.48275,
+        "rank": 213,
+        "note": "turnover 65.4% of its market cap in 24h (busy); it moved 27.8 points beyond SOL's -2.3%, so most of the move is its own; a smaller cap (under $1B), where moves this size are more common."
+      },
+      {
+        "id": "useless-3",
+        "symbol": "USELESS",
+        "name": "Useless Coin",
+        "price": 0.097495,
+        "market_cap": 97488934.0,
+        "total_volume": 14650332.0,
+        "pct_24h": 6.32594,
+        "rank": 244,
+        "note": "turnover 15.0% of its market cap in 24h (busy); it moved 8.6 points beyond SOL's -2.3%, so most of the move is its own; a smaller cap (under $1B), where moves this size are more common."
+      },
+      {
+        "id": "ape-and-pepe",
+        "symbol": "APEPE",
+        "name": "Ape and Pepe",
+        "price": 1.59e-06,
+        "market_cap": 333093215.0,
+        "total_volume": 15994555.0,
+        "pct_24h": 5.29286,
+        "rank": 115,
+        "note": "turnover 4.8% of its market cap in 24h (normal); it moved 7.6 points beyond SOL's -2.3%, so most of the move is its own; a smaller cap (under $1B), where moves this size are more common."
+      },
+      {
+        "id": "monad",
+        "symbol": "MON",
+        "name": "Monad",
+        "price": 0.00907002,
+        "market_cap": 234489564.0,
+        "total_volume": 104853443.0,
+        "pct_24h": 5.22941,
+        "rank": 142,
+        "note": "turnover 44.7% of its market cap in 24h (busy); it moved 7.5 points beyond SOL's -2.3%, so most of the move is its own; a smaller cap (under $1B), where moves this size are more common."
+      }
+    ],
+    "losers": [
+      {
+        "id": "pearl-2",
+        "symbol": "PEARL",
+        "name": "Pearl",
+        "price": 1.47,
+        "market_cap": 585260119.0,
+        "total_volume": 15471046.0,
+        "pct_24h": -13.6088,
+        "rank": 89,
+        "note": "turnover 2.6% of its market cap in 24h (normal); it moved 11.3 points beyond SOL's -2.3%, so most of the move is its own; a smaller cap (under $1B), where moves this size are more common."
+      },
+      {
+        "id": "world-liberty-financial",
+        "symbol": "WLFI",
+        "name": "World Liberty Financial",
+        "price": 0.01288067,
+        "market_cap": 343566292.0,
+        "total_volume": 98794241.0,
+        "pct_24h": -11.31438,
+        "rank": 113,
+        "note": "turnover 28.8% of its market cap in 24h (busy); it moved 9.0 points beyond SOL's -2.3%, so most of the move is its own; a smaller cap (under $1B), where moves this size are more common."
+      },
+      {
+        "id": "starknet",
+        "symbol": "STRK",
+        "name": "Starknet",
+        "price": 0.02484373,
+        "market_cap": 196410732.0,
+        "total_volume": 29311880.0,
+        "pct_24h": -9.76705,
+        "rank": 153,
+        "note": "turnover 14.9% of its market cap in 24h (busy); it moved 7.5 points beyond SOL's -2.3%, so most of the move is its own; a smaller cap (under $1B), where moves this size are more common."
+      },
+      {
+        "id": "falcon-finance-ff",
+        "symbol": "FF",
+        "name": "Falcon Finance",
+        "price": 0.082289,
+        "market_cap": 308515628.0,
+        "total_volume": 5397885.0,
+        "pct_24h": -9.12142,
+        "rank": 121,
+        "note": "turnover 1.7% of its market cap in 24h (quiet); it moved 6.8 points beyond SOL's -2.3%, so most of the move is its own; a smaller cap (under $1B), where moves this size are more common."
+      },
+      {
+        "id": "sosovalue",
+        "symbol": "SOSO",
+        "name": "SoSoValue",
+        "price": 0.269958,
+        "market_cap": 99119918.0,
+        "total_volume": 4990614.0,
+        "pct_24h": -8.03006,
+        "rank": 242,
+        "note": "turnover 5.0% of its market cap in 24h (normal); it moved 5.7 points beyond SOL's -2.3%, so most of the move is its own; a smaller cap (under $1B), where moves this size are more common."
+      }
+    ],
+    "considered": 200,
+    "universe": 250,
+    "min_volume": 1000000
+  },
+  "pools": [
+    {
+      "address": "CAkWXLqy1NiER6UFG32QJPnKAQGSfNwUVSC9bNpCpRX5",
+      "name": "DOG / SOL",
+      "dex": "pump-fun",
+      "created_at": "2026-12-03T00:36:29Z",
+      "base_mint": "2b81dbqydqe3pLAVScgHRRa9z9uBfjRWEmQJYSoDjiJV",
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "reserve_usd": 1773.50933582821,
+      "vol_h24": 15.0199160586,
+      "age_minutes": 0.7985225833333334,
+      "flags": [
+        "minutes old with near-zero liquidity — treat every figure for it as provisional"
+      ]
+    },
+    {
+      "address": "Dvvuygf74YdHQRdDqvfvf8Fnc5qWkUhVEDQxVGXPHQ8b",
+      "name": "Guan Yu / GOOGLx",
+      "dex": "pump-fun",
+      "created_at": "2026-12-03T00:36:23Z",
+      "base_mint": "7ip2hik4Mvd7Xk4bxwMXXaCxWg6x5zJhb5gCX5J9pump",
+      "quote_mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+      "reserve_usd": 3022.84604593549,
+      "vol_h24": 576.9999714563,
+      "age_minutes": 0.8985225833333333,
+      "flags": [
+        "minutes old with near-zero liquidity — treat every figure for it as provisional"
+      ]
+    },
+    {
+      "address": "GNkFTaSWUVAEBxAhYCRMr5xcU3S8jvdwJFzi6KDfYShE",
+      "name": "RESET / SOL",
+      "dex": "meteora-damm-v2",
+      "created_at": "2026-12-03T00:36:22Z",
+      "base_mint": "GzL8XSWWEETmFUELSXYfx7A75wCeY2uTu1vG71fTgjUR",
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "reserve_usd": 0.109017702898759,
+      "vol_h24": 0.004246449287,
+      "age_minutes": 0.91518925,
+      "flags": [
+        "minutes old with near-zero liquidity — treat every figure for it as provisional"
+      ]
+    },
+    {
+      "address": "Brfnwg2R6zufBUkBGpHam2ArkntwK62X8nEpxenZzwVi",
+      "name": "RESET / SOL",
+      "dex": "pumpswap",
+      "created_at": "2026-12-03T00:36:22Z",
+      "base_mint": "GzL8XSWWEETmFUELSXYfx7A75wCeY2uTu1vG71fTgjUR",
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "reserve_usd": 13115.578,
+      "vol_h24": 2217.3175461659,
+      "age_minutes": 0.91518925,
+      "flags": []
+    },
+    {
+      "address": "7kGCUpz8Gmd7xSyXUboamoxW7bUoUsjScB13eG7DVx8W",
+      "name": "RESET / SOL",
+      "dex": "meteora-dbc",
+      "created_at": "2026-12-03T00:36:22Z",
+      "base_mint": "GzL8XSWWEETmFUELSXYfx7A75wCeY2uTu1vG71fTgjUR",
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "reserve_usd": 0.0256110482456838,
+      "vol_h24": 0.006360109875,
+      "age_minutes": 0.91518925,
+      "flags": [
+        "minutes old with near-zero liquidity — treat every figure for it as provisional"
+      ]
+    },
+    {
+      "address": "9BEFWns1NrxkGGHHx9ZuE2vzpP2TsGAuEyeNUp9zkJum",
+      "name": "SXSN / SOL",
+      "dex": "pump-fun",
+      "created_at": "2026-12-03T00:36:20Z",
+      "base_mint": "2cmLt5PpStrq1vqeHaGSggM4U5RzSsH2YyVWfrEjpump",
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "reserve_usd": 1827.92607940296,
+      "vol_h24": 4.1374554718,
+      "age_minutes": 0.9485225833333334,
+      "flags": [
+        "minutes old with near-zero liquidity — treat every figure for it as provisional"
+      ]
+    },
+    {
+      "address": "4HNu7CsUEF9z9zRmmmkijxpV4BrQBVLC83shQn16pkbA",
+      "name": "SCROLL / SOL",
+      "dex": "pump-fun",
+      "created_at": "2026-12-03T00:36:19Z",
+      "base_mint": "5VWW4fkXeHvUHs83xyWqr3eUKRi38GM1co84gxkfpump",
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "reserve_usd": 1578.67868019089,
+      "vol_h24": 10.4742554998,
+      "age_minutes": 0.96518925,
+      "flags": [
+        "minutes old with near-zero liquidity — treat every figure for it as provisional"
+      ]
+    },
+    {
+      "address": "9WTm22dno4x1Ru66edmtQHnqxyngvLpDDzfyJUWyKbp7",
+      "name": "blizzard / SOL",
+      "dex": "pump-fun",
+      "created_at": "2026-12-03T00:36:18Z",
+      "base_mint": "6LGyDmjZppoWxLFqoq6n2P8PoKkAqBgc6d7AFdf1pump",
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "reserve_usd": 1569.7497996206,
+      "vol_h24": 0.0699151097,
+      "age_minutes": 0.9818559166666667,
+      "flags": [
+        "minutes old with near-zero liquidity — treat every figure for it as provisional"
+      ]
+    },
+    {
+      "address": "7cVgyz9teLCVetJe1mP76MXVpAWRYkMgi1NZrcfesAMo",
+      "name": "XI / SPCXx",
+      "dex": "stonkfun",
+      "created_at": "2026-12-03T00:36:17Z",
+      "base_mint": "6WUb726KZW7fSyLfbF35HfqGMSstsTtuUPoP3YV8RBeL",
+      "quote_mint": "Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8",
+      "reserve_usd": 2537.7554,
+      "vol_h24": 266.6977852216,
+      "age_minutes": 0.9985225833333333,
+      "flags": [
+        "minutes old with near-zero liquidity — treat every figure for it as provisional"
+      ]
+    },
+    {
+      "address": "ALwEatVT1yV9Lx5jC3MTmpoVE3m1MLEiRT8kkk5ZfRkG",
+      "name": "blizzard / SOL",
+      "dex": "pump-fun",
+      "created_at": "2026-12-03T00:36:12Z",
+      "base_mint": "nNo5trQyctotJodCaYQmeSaZnZnMnm9pxAjWnSopump",
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "reserve_usd": 1578.51133794617,
+      "vol_h24": 10.4936513031,
+      "age_minutes": 1.0818559166666666,
+      "flags": [
+        "minutes old with near-zero liquidity — treat every figure for it as provisional"
+      ]
+    }
+  ],
+  "category_route": "GET /coins/categories (verified keyless 2026-12-03, HTTP 200; no fallback in use)",
+  "sources": [
+    {
+      "kind": "coingecko_api",
+      "url": "https://api.coingecko.com/api/v3/global",
+      "http_status": 200,
+      "fetched_at_utc": "2026-12-03T00:37:17Z",
+      "from_cache": false
+    },
+    {
+      "kind": "coingecko_api",
+      "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250&page=1&price_change_percentage=24h",
+      "http_status": 200,
+      "fetched_at_utc": "2026-12-03T00:37:20Z",
+      "from_cache": false
+    },
+    {
+      "kind": "coingecko_api",
+      "url": "https://api.coingecko.com/api/v3/coins/categories",
+      "http_status": 200,
+      "fetched_at_utc": "2026-12-03T00:37:22Z",
+      "from_cache": false
+    },
+    {
+      "kind": "coingecko_api",
+      "url": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1",
+      "http_status": 200,
+      "fetched_at_utc": "2026-12-03T00:37:25Z",
+      "from_cache": false
+    }
+  ]
+}

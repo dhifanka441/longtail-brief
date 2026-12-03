@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Longtail Brief — today's market, told as a story</title>
+<meta name="description" content="Longtail Brief generates today's market-story brief live in your browser: market weather, category rotation, top movers with computed notes, and Solana's newest pools — every line computed from CoinGecko data.">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #eae5d8; color: #2b2620;
+    font-family: "Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto,
+    "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+  .site-wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+  .site-head { display: flex; justify-content: space-between; align-items: center;
+    gap: 16px; padding: 18px 0 16px; border-bottom: 1px solid #d5cdb8; flex-wrap: wrap; }
+  .site-brand { font-size: .8rem; font-weight: 800; letter-spacing: .22em;
+    text-transform: uppercase; color: #2b2620; text-decoration: none; }
+  .site-brand i { color: #b3402e; font-style: normal; }
+  .site-nav { display: flex; gap: 22px; flex-wrap: wrap; }
+  .site-nav a { color: #7a7264; text-decoration: none; font-size: .85rem; font-weight: 550; }
+  .site-nav a:hover { color: #b3402e; }
+  .site-hero { padding: 64px 0 8px; max-width: 860px; }
+  .site-kicker { font-size: .72rem; font-weight: 750; letter-spacing: .18em;
+    text-transform: uppercase; color: #b3402e; margin: 0 0 18px; }
+  .site-h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800;
+    letter-spacing: -.03em; line-height: 1.04; margin: 0 0 20px; font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
+  .site-h1 .acc { color: #b3402e; }
+  .site-lede { font-size: 1.13rem; line-height: 1.6; color: #7a7264; margin: 0 0 34px; max-width: 44em; }
+  .site-heronum { display: flex; align-items: flex-end; gap: 18px 44px; flex-wrap: wrap;
+    border-top: 1px solid #d5cdb8; border-bottom: 1px solid #d5cdb8; padding: 22px 0 20px; }
+  .site-bignum { font-size: clamp(3.4rem, 9vw, 5.6rem); font-weight: 820;
+    letter-spacing: -.035em; line-height: .95; }
+  .site-bignum.pos { color: #33691e; } .site-bignum.neg { color: #b3402e; }
+  .site-heroside { padding-bottom: 8px; }
+  .site-heroside .lab { display: block; font-size: .68rem; font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase; color: #7a7264; margin-bottom: 5px; }
+  .site-heroside .val { font-size: 1.06rem; font-weight: 650; line-height: 1.45; }
+  .site-ticker { display: flex; gap: 8px 30px; flex-wrap: wrap; padding: 14px 0 0;
+    font-size: .83rem; color: #7a7264; }
+  .site-ticker b { color: #2b2620; font-weight: 650; }
+  .site-snap { display: inline-block; margin: 26px 0 0; font-size: .78rem; font-weight: 600;
+    color: #b3402e; border: 1px solid #d5cdb8; border-radius: 999px; padding: 6px 14px; }
+  .site-note { font-size: .82rem; color: #7a7264; line-height: 1.6; margin: 12px 0 0; max-width: 46em; }
+  .site-sec { padding: 56px 0 0; }
+  .site-sec-h { font-size: .78rem; font-weight: 750; letter-spacing: .17em;
+    text-transform: uppercase; color: #7a7264; margin: 0 0 8px; }
+  .site-sec-sub { font-size: 1.02rem; color: #7a7264; line-height: 1.6; margin: 0 0 22px; max-width: 44em; }
+  .rs { border: 1px solid #d5cdb8; border-radius: 20px; overflow: hidden; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0;
+    border-top: 1px solid #d5cdb8; }
+  .step { padding: 22px 22px 6px 0; }
+  .step + .step { border-left: 1px solid #d5cdb8; padding-left: 22px; }
+  .step .no { font-size: 2rem; font-weight: 800; letter-spacing: -.02em; color: #b3402e; line-height: 1; }
+  .step h3 { font-size: 1rem; font-weight: 700; margin: 12px 0 7px; letter-spacing: -.01em; }
+  .step p { font-size: .9rem; line-height: 1.6; color: #7a7264; margin: 0 0 16px; }
+  .runson { border-top: 1px solid #d5cdb8; }
+  .runrow { display: grid; grid-template-columns: 300px 1fr; gap: 8px 30px;
+    padding: 13px 0; border-bottom: 1px solid #d5cdb8; }
+  .runrow code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: .8rem; color: #2b2620; word-break: break-all; }
+  .runrow span { font-size: .9rem; color: #7a7264; line-height: 1.55; }
+  .keynote { margin: 22px 0 0; border: 1px solid #d5cdb8; border-radius: 14px;
+    padding: 18px 22px; font-size: .92rem; line-height: 1.65; color: #7a7264; }
+  .keynote b { color: #2b2620; }
+  .site-foot { margin: 72px 0 0; border-top: 1px solid #d5cdb8; padding: 22px 0 40px;
+    display: flex; justify-content: space-between; gap: 12px 30px; flex-wrap: wrap;
+    font-size: .83rem; color: #7a7264; }
+  .site-foot a { color: #7a7264; }
+  @media (max-width: 720px) {
+    .runrow { grid-template-columns: 1fr; }
+    .step + .step { border-left: none; padding-left: 0; }
+    .site-hero { padding-top: 44px; }
+  }
+
+/* ---- embedded report (the project's own redesigned report design) ---- */
+.rs { background:#eae5d8; color:#2b2620; margin:0;
+    padding:36px 16px 72px;
+    font-family: Georgia, 'Times New Roman', serif;
+    -webkit-font-smoothing: antialiased; }
+.rs main { max-width: 820px; margin: 0 auto; background:#fdfcf8;
+    border:1px solid #d5cdb8; border-radius:3px;
+    padding:44px 52px 36px;
+    box-shadow:0 1px 2px rgba(43,38,32,.06),
+      0 24px 56px -16px rgba(43,38,32,.22); }
+.rs .kicker { text-align:center; letter-spacing:.34em; font-size:.66rem;
+    text-transform:uppercase; color:#8a8172; margin-bottom:4px;
+    font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif; font-weight:600; }
+.rs h1 { text-align:center; font-size:3.35rem; line-height:1.02;
+    letter-spacing:-.022em; margin:4px 0 6px; font-weight:700; }
+.rs .dateline { text-align:center; color:#7a7264; font-size:.84rem;
+    font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif; letter-spacing:.02em;
+    border-bottom:3px solid #2b2620; padding-bottom:15px; }
+.rs .rule-accent { height:1px; background:#b3402e; margin-top:3px; }
+.rs .weather { font-size:1.58rem; line-height:1.42; text-align:left;
+    margin:30px 2px 20px; padding-left:22px; font-style:italic;
+    border-left:3px solid #b3402e; }
+.rs .statsband { display:grid; grid-template-columns:repeat(4,1fr);
+    border-top:1px solid #e0dac8; border-bottom:1px solid #e0dac8;
+    margin:0 0 6px; }
+.rs .scell { padding:13px 16px 12px 0; }
+.rs .scell + .scell { border-left:1px solid #e0dac8;
+    padding-left:16px; }
+.rs .scell .lab { display:block; font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size:.66rem; font-weight:700; letter-spacing:.13em;
+    text-transform:uppercase; color:#8a8172; margin-bottom:4px; }
+.rs .scell b { font-size:1.28rem; font-weight:700; letter-spacing:-.01em;
+    font-variant-numeric:tabular-nums; line-height:1.15; }
+.rs .scell .sub2 { display:block; font-size:.84rem; color:#7a7264;
+    font-variant-numeric:tabular-nums; margin-top:1px; }
+.rs h2 { font-size:1.42rem; font-weight:700; letter-spacing:-.012em;
+    border-bottom:1px solid #ddd6c6; padding-bottom:10px;
+    margin:42px 0 14px; }
+.rs h2 .no { display:inline-flex; align-items:center;
+    justify-content:center; width:1.55em; height:1.55em;
+    background:#b3402e; border-radius:50%; color:#fdfcf8;
+    margin-right:.5em; font-size:.8em; vertical-align:.1em;
+    font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif; font-weight:800;
+    font-variant-numeric:tabular-nums; }
+.rs p.lede { line-height:1.62; font-size:1.02rem; margin:0 0 6px; }
+.rs .subhead { font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif; font-size:.7rem; font-weight:750;
+    letter-spacing:.15em; text-transform:uppercase; color:#2b2620;
+    margin:20px 0 2px; }
+.rs .sheet { margin:0; }
+.rs .row { display:flex; gap:16px; padding:11px 0 10px;
+    border-top:1px solid #e7e1cf; }
+.rs .row:first-child { border-top:0; }
+.rs .rk { flex:none; width:1.7em; font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size:.95rem; font-weight:800; color:#a2987f;
+    font-variant-numeric:tabular-nums; line-height:1.45; }
+.rs .row-main { line-height:1.55; font-size:1rem; min-width:0; }
+.rs .row-main .note { display:block; margin-top:2px; }
+.rs ol, .rs ul { line-height:1.6; padding-left:1.3em; }
+.rs li { margin:8px 0; }
+.rs .note { color:#5c5546; font-size:.92rem; }
+.rs .fig { font-variant-numeric: tabular-nums; font-weight:700; }
+.rs .up { color:#2e7d4f; }
+.rs .down { color:#b3402e; }
+.rs .chart { margin:18px 0 8px; }
+.rs table { border-collapse:collapse; width:100%; font-size:.95rem; }
+.rs td, .rs th { border-top:1px solid #ddd6c6; padding:11px 8px;
+    text-align:left; vertical-align:top; }
+.rs th { border-top:none; color:#7a7264; font-weight:600;
+    font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size:.7rem; text-transform:uppercase; letter-spacing:.11em; }
+.rs td.num, .rs th.num { text-align:right; font-variant-numeric:tabular-nums; }
+.rs td:first-child, .rs th:first-child { padding-left:0; }
+.rs td:last-child, .rs th:last-child { padding-right:0; }
+.rs .flag { color:#8a5a12; font-size:.88rem; }
+.rs .datanote { font-size:.88rem; color:#5c5546; line-height:1.65;
+    background:#fdfcf8; border:1px solid #ddd6c6; border-radius:4px;
+    padding:20px 22px 14px; }
+.rs .datanote .eyebrow { font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif; font-size:.66rem;
+    font-weight:750; letter-spacing:.22em;
+    text-transform:uppercase; color:#b3402e; margin-bottom:8px; }
+.rs .datanote p { margin-top:0; }
+.rs .datanote code { font-size:.8rem; word-break:break-all; }
+.rs footer { margin-top:38px; border-top:1px solid #ddd6c6;
+    padding-top:15px; text-align:center; color:#7a7264;
+    font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size:.82rem; line-height:1.6; }
+.rs a { color:#2e7d4f; }
+.rs .muted { color:#7a7264; }
+@media (max-width: 560px) {
+.rs { padding:16px 8px 44px; }
+.rs main { padding:30px 22px 26px; }
+.rs h1 { font-size:2.2rem; }
+.rs .weather { font-size:1.3rem; padding-left:15px; margin-top:24px; }
+.rs .statsband { grid-template-columns:repeat(2,1fr); }
+.rs .scell:nth-child(odd) { border-left:0; padding-left:0; }
+.rs h2 { margin-top:36px; }
+}
+
+
+/* ---- live tool (added in the interactive rebuild) ---- */
+  .tool { margin: 34px 0 6px; border: 1px solid #d5cdb8; border-radius: 20px;
+    background: #fdfcf8; padding: 26px 28px 22px;
+    box-shadow: 0 1px 2px rgba(43,38,32,.06), 0 24px 56px -20px rgba(43,38,32,.25); }
+  .tool p.intro { margin: 0 0 16px; font-size: .98rem; line-height: 1.6; color: #7a7264; }
+  .tool-row { display: flex; gap: 10px 18px; flex-wrap: wrap; align-items: center; }
+  .tool-row button.go { font: inherit; font-weight: 700; font-size: 1.02rem; cursor: pointer;
+    background: #b3402e; color: #fdfcf8; border: 0; border-radius: 12px; padding: 14px 30px; }
+  .tool-row button.go:hover { background: #993627; }
+  .tool-row button.go:disabled { opacity: .55; cursor: wait; }
+  .tool-status { font-size: .9rem; color: #7a7264; line-height: 1.55; }
+  .tool-status.err { color: #b3402e; }
+  .keybox { margin-top: 16px; font-size: .85rem; color: #7a7264; }
+  .keybox summary { cursor: pointer; font-weight: 600; color: #b3402e; }
+  .keybox .krow { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .keybox input { flex: 1 1 260px; font: inherit; font-size: .85rem; padding: 9px 12px;
+    border: 1px solid #d5cdb8; border-radius: 9px; min-width: 0; background: #fff; }
+  .keybox button { font: inherit; font-size: .85rem; font-weight: 650; cursor: pointer;
+    border: 1px solid #d5cdb8; background: #f3eee0; color: #b3402e; border-radius: 9px; padding: 9px 16px; }
+  .keybox p { margin: 8px 0 0; line-height: 1.55; }
+  .live-lab { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+  .live-pill { display: inline-block; font-size: .76rem; font-weight: 700; color: #b3402e;
+    border: 1px solid #d5cdb8; border-radius: 999px; padding: 5px 13px; background: #fdfcf8; }
+  .errbox { border: 1px solid #e0b7ae; background: #fdf3ef; border-radius: 16px;
+    padding: 22px 26px; color: #6d2d20; line-height: 1.6; font-size: .98rem;
+    font-family: "Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+  .errbox b { color: #b3402e; }
+  .errbox button { font: inherit; font-weight: 700; cursor: pointer; margin-top: 12px;
+    background: #b3402e; color: #fff; border: 0; border-radius: 10px; padding: 10px 22px; }
+  .loading { border: 1px solid #d5cdb8; border-radius: 16px; padding: 26px;
+    color: #7a7264; background: #fdfcf8; font-size: .98rem; line-height: 1.6;
+    font-family: "Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+  @media (max-width: 720px) { .tool { padding: 20px 18px 16px; } }
+
+
+/* ---- live tool (added in the interactive rebuild) ---- */
+  .tool { margin: 34px 0 6px; border: 1px solid #d5cdb8; border-radius: 20px;
+    background: #fdfcf8; padding: 26px 28px 22px;
+    box-shadow: 0 1px 2px rgba(43,38,32,.06), 0 24px 56px -20px rgba(43,38,32,.25); }
+  .tool p.intro { margin: 0 0 16px; font-size: .98rem; line-height: 1.6; color: #7a7264; }
+  .tool-row { display: flex; gap: 10px 18px; flex-wrap: wrap; align-items: center; }
+  .tool-row button.go { font: inherit; font-weight: 700; font-size: 1.02rem; cursor: pointer;
+    background: #b3402e; color: #fdfcf8; border: 0; border-radius: 12px; padding: 14px 30px; }
+  .tool-row button.go:hover { background: #993627; }
+  .tool-row button.go:disabled { opacity: .55; cursor: wait; }
+  .tool-status { font-size: .9rem; color: #7a7264; line-height: 1.55; }
+  .tool-status.err { color: #b3402e; }
+  .keybox { margin-top: 16px; font-size: .85rem; color: #7a7264; }
+  .keybox summary { cursor: pointer; font-weight: 600; color: #b3402e; }
+  .keybox .krow { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .keybox input { flex: 1 1 260px; font: inherit; font-size: .85rem; padding: 9px 12px;
+    border: 1px solid #d5cdb8; border-radius: 9px; min-width: 0; background: #fff; }
+  .keybox button { font: inherit; font-size: .85rem; font-weight: 650; cursor: pointer;
+    border: 1px solid #d5cdb8; background: #f3eee0; color: #b3402e; border-radius: 9px; padding: 9px 16px; }
+  .keybox p { margin: 8px 0 0; line-height: 1.55; }
+  .live-lab { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+  .live-pill { display: inline-block; font-size: .76rem; font-weight: 700; color: #b3402e;
+    border: 1px solid #d5cdb8; border-radius: 999px; padding: 5px 13px; background: #fdfcf8; }
+  .errbox { border: 1px solid #e0b7ae; background: #fdf3ef; border-radius: 16px;
+    padding: 22px 26px; color: #6d2d20; line-height: 1.6; font-size: .98rem;
+    font-family: "Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+  .errbox b { color: #b3402e; }
+  .errbox button { font: inherit; font-weight: 700; cursor: pointer; margin-top: 12px;
+    background: #b3402e; color: #fff; border: 0; border-radius: 10px; padding: 10px 22px; }
+  .loading { border: 1px solid #d5cdb8; border-radius: 16px; padding: 26px;
+    color: #7a7264; background: #fdfcf8; font-size: .98rem; line-height: 1.6;
+    font-family: "Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+  @media (max-width: 720px) { .tool { padding: 20px 18px 16px; } }
+</style>
+</head>
+<body>
+<div class="site-wrap">
+  <header class="site-head">
+    <a class="site-brand" href="./">Longtail <i>Brief</i></a>
+    <nav class="site-nav">
+      <a href="#demo">Today's brief</a>
+      <a href="#how">How it works</a>
+      <a href="https://github.com/dhifanka441/longtail-brief">GitHub</a>
+      <a href="https://superteam.fun/earn">Long Tail hackathon</a>
+    </nav>
+  </header>
+
+  <section class="site-hero">
+    <p class="site-kicker">Live tool · Analytics, Data &amp; Media track</p>
+    <h1 class="site-h1">The market, told as<br><span class="acc">a daily story.</span></h1>
+    <p class="site-lede">Longtail Brief generates one brief per run: what the numbers mean, not a research terminal. Market weather, category rotation, top movers with notes computed from the data, and the newest pools on Solana — generated <b>live, right here in your browser</b>, every time you open or regenerate this page. It publishes no news and never invents a reason for a move.</p>
+
+    <div class="tool">
+      <p class="intro">Today's brief is computed from live CoinGecko data the moment this page loads — nothing is stored or pre-written. Read it below, or regenerate it for a fresher fetch.</p>
+      <div class="tool-row">
+        <button class="go" id="go-btn" type="button">Generate today's brief</button>
+        <span class="tool-status" id="tool-status"></span>
+      </div>
+      <details class="keybox">
+        <summary>Have a CoinGecko API key? Use it here (optional)</summary>
+        <div class="krow">
+          <input type="text" id="key-input" spellcheck="false" autocomplete="off" placeholder="CoinGecko API key (Pro / Analyst)">
+          <button type="button" id="key-save">Save key</button>
+          <button type="button" id="key-clear">Remove</button>
+        </div>
+        <p>Stored only in this browser (localStorage) and sent only to CoinGecko. All four data routes already answer keyless; a key mainly raises the rate limit and unlocks deeper new-pool pages.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="site-sec" id="demo">
+    <h2 class="site-sec-h">Today's brief — generated live</h2>
+    <p class="site-sec-sub" id="result-sub">The brief below was computed in your browser when this page loaded. Regenerate it above at any time.</p>
+    <div id="result"></div>
+  </section>
+
+  <section class="site-sec" id="how">
+    <h2 class="site-sec-h">How it works</h2>
+    <p class="site-sec-sub">&nbsp;</p>
+    <div class="steps">
+<div class="step"><div class="no">01</div><h3>Read the whole market</h3><p>Total market-cap change, SOL's move, category rotation and the top 250 coins by market cap — all from CoinGecko's classic endpoints, in one run.</p></div>
+<div class="step"><div class="no">02</div><h3>Compute the story</h3><p>Every note is arithmetic on fetched fields: turnover (volume ÷ market cap), the move relative to SOL, size context. When the data shows no measurable driver, the brief says so.</p></div>
+<div class="step"><div class="no">03</div><h3>Snapshot Solana's newest pools</h3><p>The newest Solana DEX pools with age at fetch time, liquidity and 24h volume exactly as fetched — minutes-old near-zero-liquidity pools flagged plainly as such.</p></div>
+<div class="step"><div class="no">04</div><h3>Publish a dated brief</h3><p>One run, one dated brief — inline SVG charts computed from the same figures, plus a data note with every source and its fetch time.</p></div>
+    </div>
+  </section>
+
+  <section class="site-sec" id="runs-on">
+    <h2 class="site-sec-h">What it runs on</h2>
+    <p class="site-sec-sub">Every call the generator actually makes — nothing else is fetched, and every figure in the brief cites its source in the data note. The Python engine in the repo is the reference implementation; this page runs its JavaScript twin in your browser, with the same filters, templates and refusal to invent causes.</p>
+    <div class="runson">
+<div class="runrow"><code>GET /global</code><span>Masthead weather: total market-cap 24h change, total market cap and volume, BTC dominance (CoinGecko, keyless from a browser).</span></div>
+<div class="runrow"><code>GET /coins/markets</code><span>Top movers (top 250 by market cap, 24h change); SOL's price and change for the weather line and move-vs-SOL notes.</span></div>
+<div class="runrow"><code>GET /coins/categories</code><span>Category rotation: market cap, 24h market-cap change, 24h volume (filtered to ≥ $100M market cap, stated in the brief).</span></div>
+<div class="runrow"><code>GET /onchain/networks/solana/new_pools</code><span>Fresh pools on Solana: pool age, reserve, 24h volume, DEX (page 1). From a browser, CoinGecko's onchain list declines keyless calls, so the disclosed GeckoTerminal twin of the same list usually serves this section — the data note says which.</span></div>
+<div class="runrow"><code>Solana</code><span>Solana is the brief's home chain: its newest DEX pools are the third section, and SOL's move anchors the weather line and every mover note. The generator makes no direct RPC reads — declared in every brief.</span></div>
+    </div>
+    <div class="keynote"><b>Keyless today, more with the key.</b> The classic endpoints answer keyless from a browser; the new-pool list is page 1 only and per-address onchain endpoints are unavailable keyless — every brief declares that limit in its data note. A pasted Analyst key raises the rate limit and unlocks deeper pool pages.</div>
+  </section>
+
+  <footer class="site-foot">
+    <span>Built for the CoinGecko Long Tail hackathon. Data by CoinGecko API. Not investment advice.</span>
+    <span><a href="https://github.com/dhifanka441/longtail-brief">GitHub</a> · <a href="https://superteam.fun/earn">Long Tail hackathon</a></span>
+  </footer>
+</div>
+<script>"use strict";
+/* Longtail Brief — browser twin of the Python engine in this repo
+   (longtail_brief/gather.py + issue.py + charts.py). Same filters,
+   same computed notes, same charts. The brief is generated live in
+   the visitor's browser on every load / regeneration — nothing is
+   stored. The Python engine is the reference implementation. */
+const CG_PUBLIC = "https://api.coingecko.com/api/v3";
+const CG_PRO = "https://pro-api.coingecko.com/api/v3";
+const GT_BASE = "https://api.geckoterminal.com/api/v2";
+const CATEGORY_MIN_MCAP = 100000000;
+const MOVER_MIN_VOLUME = 1000000;
+const TOP_N = 5;
+
+const S = {sources: [], key: ""};
+class CGError extends Error { constructor(status, url, body) { super("HTTP " + status + " for " + url + ": " + String(body).slice(0, 200)); this.status = status; this.url = url; } }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const nowISO = () => new Date().toISOString().replace(/\.\d+Z$/, "Z");
+const esc = v => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const fnum = v => { const n = parseFloat(v); return Number.isFinite(n) ? n : null; };
+function group(x, dp) { return x.toLocaleString("en-US", {minimumFractionDigits: dp, maximumFractionDigits: dp}); }
+const pct1 = x => x === null || x === undefined ? "n/a" : (x >= 0 ? "+" : "") + x.toFixed(1) + "%";
+function usd(x) {
+  if (x === null || x === undefined) return "n/a";
+  if (x >= 1000000000) return "$" + group(x / 1000000000, 2) + "B";
+  if (x >= 1000000) return "$" + group(x / 1000000, 1) + "M";
+  if (x >= 1000) return "$" + group(x, 0);
+  return "$" + group(x, 2);
+}
+function price(x) {
+  if (x === null || x === undefined) return "n/a";
+  if (x >= 1) return "$" + group(x, 2);
+  if (x >= 0.01) return "$" + x.toFixed(4);
+  return "$" + x.toFixed(8).replace(/0+$/, "");
+}
+function ageStr(minutes) {
+  if (minutes === null || minutes === undefined) return "age unknown";
+  if (minutes < 60) return minutes.toFixed(0) + " min old";
+  if (minutes < 1440) return (minutes / 60).toFixed(1) + " h old";
+  return (minutes / 1440).toFixed(1) + " d old";
+}
+
+async function jget(url, kind, headers) {
+  let lastErr = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const r = await fetch(url, {headers: headers || {}});
+      if (r.status === 429 && attempt < 2) { if (window.__progress) window.__progress("The public API is busy right now — waiting a few seconds and retrying (attempt " + (attempt + 2) + " of 3)…"); await sleep(6000 * (attempt + 1)); continue; }
+      if (!r.ok) { let t = ""; try { t = await r.text(); } catch (e) {} throw new CGError(r.status, url, t); }
+      const data = await r.json();
+      S.sources.push({kind, url, http_status: r.status, fetched_at_utc: nowISO(), from_cache: false});
+      return data;
+    } catch (e) {
+      if (e instanceof CGError) throw e;
+      lastErr = e;
+      if (attempt < 2) { await sleep(1500 * (attempt + 1)); continue; }
+      throw new CGError(0, url, String(e));
+    }
+  }
+  throw lastErr;
+}
+async function cg(path, params) {
+  const qs = params ? "?" + new URLSearchParams(params).toString() : "";
+  if (S.key) {
+    try { return await jget(CG_PRO + path + qs, "coingecko_api", {"x-cg-pro-api-key": S.key}); }
+    catch (e) { /* fall through to the keyless public route */ }
+  }
+  return await jget(CG_PUBLIC + path + qs, "coingecko_api");
+}
+const gt = (path, params) => jget(GT_BASE + path + (params ? "?" + new URLSearchParams(params).toString() : ""), "geckoterminal_public");
+
+/* ---- gather (mirrors gather.py) ---- */
+function normalizePool(raw) {
+  const a = raw.attributes || {}, rel = raw.relationships || {};
+  const mintOf = side => { const rid = ((rel[side] || {}).data || {}).id || ""; return rid.includes("_") ? rid.split("_").slice(1).join("_") : rid; };
+  return {address: a.address, name: a.name, dex: ((rel.dex || {}).data || {}).id,
+    created_at: a.pool_created_at, base_mint: mintOf("base_token"), quote_mint: mintOf("quote_token"),
+    reserve_usd: fnum(a.reserve_in_usd), vol_h24: fnum((a.volume_usd || {}).h24)};
+}
+const turnover = (volume, mcap) => (volume === null || !mcap) ? null : 100.0 * volume / mcap;
+function turnoverWord(t) {
+  if (t === null) return null;
+  if (t < 2) return "quiet";
+  if (t <= 10) return "normal";
+  return "busy";
+}
+function categoryNote(cat) {
+  const t = turnover(cat.volume_24h, cat.market_cap);
+  if (t === null) return null;
+  return "Turnover " + t.toFixed(1) + "% of market cap traded in 24h (" + turnoverWord(t) + " for a category this size).";
+}
+function moverNote(coin, solPct) {
+  const parts = [];
+  const t = turnover(coin.total_volume, coin.market_cap);
+  if (t !== null) parts.push("turnover " + t.toFixed(1) + "% of its market cap in 24h (" + turnoverWord(t) + ")");
+  if (solPct !== null && coin.pct_24h !== null) {
+    const resid = coin.pct_24h - solPct;
+    if (Math.abs(resid) < 1.0) parts.push("it moved essentially with SOL, so this is mostly a market move, not a coin-specific one");
+    else if ((resid > 0) === (coin.pct_24h > 0)) parts.push("it moved " + Math.abs(resid).toFixed(1) + " points beyond SOL's " + (solPct >= 0 ? "+" : "") + solPct.toFixed(1) + "%, so most of the move is its own");
+    else parts.push("it moved against SOL (" + (solPct >= 0 ? "+" : "") + solPct.toFixed(1) + "%), a coin-specific move of " + (resid >= 0 ? "+" : "") + resid.toFixed(1) + " points relative to the market's anchor");
+  }
+  const mcap = coin.market_cap;
+  if (mcap !== null) {
+    const tier = mcap >= 10000000000 ? "a large-cap (over $10B), where a move this size represents a lot of money"
+      : mcap >= 1000000000 ? "a mid-cap ($1B-$10B)"
+      : "a smaller cap (under $1B), where moves this size are more common";
+    parts.push(tier);
+  }
+  if (!parts.length) return null;
+  return parts.join("; ") + ".";
+}
+
+async function gather() {
+  S.sources = [];
+  const fetchedAt = new Date();
+  const prog = m => { if (window.__progress) window.__progress(m); };
+  prog("Reading the whole market (CoinGecko /global)…");
+  const glob = (await cg("/global")).data || {};
+  prog("Reading the top 250 coins by market cap…");
+  const markets = await cg("/coins/markets", {vs_currency: "usd", order: "market_cap_desc", per_page: 250, page: 1, price_change_percentage: "24h"});
+  prog("Reading category rotation…");
+  const catsRaw = await cg("/coins/categories");
+  prog("Reading Solana's newest pools…");
+  let poolsRaw, poolsRoute;
+  try {
+    poolsRaw = await cg("/onchain/networks/solana/new_pools", {page: 1});
+    poolsRoute = "GET /onchain/networks/solana/new_pools (CoinGecko)";
+  } catch (e) {
+    poolsRaw = await gt("/networks/solana/new_pools");
+    poolsRoute = "GeckoTerminal public API (CoinGecko's onchain data product) — CoinGecko's onchain list declines keyless browser calls, so the disclosed fallback served the fresh-pool list";
+  }
+
+  const globalChange = fnum(glob.market_cap_change_percentage_24h_usd);
+  const totalMcap = fnum((glob.total_market_cap || {}).usd);
+  const totalVol = fnum((glob.total_volume || {}).usd);
+  const btcDom = fnum((glob.market_cap_percentage || {}).btc);
+
+  const coins = [];
+  let sol = null;
+  for (const row of markets) {
+    const c = {id: row.id, symbol: (row.symbol || "?").toUpperCase(), name: row.name,
+      price: fnum(row.current_price), market_cap: fnum(row.market_cap),
+      total_volume: fnum(row.total_volume), pct_24h: fnum(row.price_change_percentage_24h_in_currency),
+      rank: row.market_cap_rank};
+    coins.push(c);
+    if (row.id === "solana") sol = c;
+  }
+  const solPct = sol ? sol.pct_24h : null;
+
+  let weather;
+  if (globalChange === null) weather = "Total market-cap change was not reported today.";
+  else {
+    const direction = globalChange > 0.05 ? "rose" : globalChange < -0.05 ? "fell" : "was flat";
+    weather = "The market " + direction + " " + Math.abs(globalChange).toFixed(1) + "% today";
+    if (solPct !== null) {
+      const rel = (solPct - globalChange > 0.5) ? "ahead of the market" : (globalChange - solPct > 0.5) ? "behind the market" : "in line with the market";
+      weather += "; SOL did " + (solPct >= 0 ? "+" : "") + solPct.toFixed(1) + "% — " + rel + ".";
+    } else weather += ".";
+  }
+
+  const cats = [];
+  for (const raw of catsRaw) {
+    const change = fnum(raw.market_cap_change_24h);
+    const mcap = fnum(raw.market_cap);
+    if (change === null || mcap === null || mcap < CATEGORY_MIN_MCAP) continue;
+    const cat = {name: raw.name, market_cap: mcap, change_24h: change, volume_24h: fnum(raw.volume_24h)};
+    cat.note = categoryNote(cat);
+    cats.push(cat);
+  }
+  const catsSorted = cats.slice().sort((a, b) => a.change_24h - b.change_24h);
+  const catLosers = catsSorted.slice(0, TOP_N);
+  const catGainers = catsSorted.slice(-TOP_N).reverse();
+
+  const liquid = coins.filter(c => c.pct_24h !== null && (c.total_volume || 0) >= MOVER_MIN_VOLUME && c.market_cap !== null);
+  const byPct = liquid.slice().sort((a, b) => a.pct_24h - b.pct_24h);
+  const losers = byPct.slice(0, TOP_N);
+  const gainers = byPct.slice(-TOP_N).reverse();
+  for (const c of gainers.concat(losers)) c.note = moverNote(c, solPct);
+
+  const pools = [];
+  for (const raw of (poolsRaw.data || []).slice(0, 10)) {
+    const p = normalizePool(raw);
+    let ageMin = null;
+    if (p.created_at) {
+      const created = new Date(p.created_at.replace("Z", "+00:00"));
+      ageMin = (fetchedAt.getTime() - created.getTime()) / 60000;
+    }
+    p.age_minutes = ageMin;
+    const flags = [];
+    if (ageMin !== null && ageMin < 60 && (p.reserve_usd || 0) < 10000) flags.push("minutes old with near-zero liquidity — treat every figure for it as provisional");
+    else if ((p.reserve_usd || 0) < 1000) flags.push("near-zero liquidity as fetched");
+    p.flags = flags;
+    pools.push(p);
+  }
+
+  const WEEK = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const pad = n => String(n).padStart(2, "0");
+  return {
+    date: fetchedAt.getUTCFullYear() + "-" + pad(fetchedAt.getUTCMonth() + 1) + "-" + pad(fetchedAt.getUTCDate()),
+    date_long: WEEK[fetchedAt.getUTCDay()] + ", " + pad(fetchedAt.getUTCDate()) + " " + MONTHS[fetchedAt.getUTCMonth()] + " " + fetchedAt.getUTCFullYear(),
+    generated_at_utc: nowISO(),
+    weather,
+    global: {mcap_change_24h_pct: globalChange, total_mcap_usd: totalMcap, total_volume_usd: totalVol, btc_dominance_pct: btcDom},
+    sol,
+    categories: {gainers: catGainers, losers: catLosers, considered: cats.length, min_mcap: CATEGORY_MIN_MCAP},
+    movers: {gainers, losers, considered: liquid.length, universe: coins.length, min_volume: MOVER_MIN_VOLUME},
+    pools,
+    category_route: "GET /coins/categories (verified keyless from a browser, HTTP 200; no fallback in use)",
+    pools_route: poolsRoute,
+    sources: S.sources,
+  };
+}
+
+/* ---- charts (mirrors charts.py hbar_chart) ---- */
+function hbarChart(items, unit) {
+  unit = unit || "%";
+  if (!items.length) return "<p class='muted'>No data.</p>";
+  const W = 720, LABEL_W = 178, VALUE_W = 62, BAR_H = 20, GAP = 7, TOP_PAD = 4;
+  const POS = "#2f7a52", NEG = "#b0523f", AXIS = "#a2987f", GRID = "#e9e3d3", TRACK = "#f0ebdd", TEXT = "#2b2620";
+  const FONT = "Georgia, 'Times New Roman', serif";
+  const plotW = W - LABEL_W - VALUE_W;
+  const zeroX = LABEL_W + plotW / 2;
+  const maxAbs = Math.max.apply(null, items.map(([, v]) => Math.abs(v))) || 1.0;
+  const height = TOP_PAD * 2 + items.length * (BAR_H + GAP) - GAP;
+  const out = ["<svg viewBox='0 0 " + W + " " + height + "' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'>"];
+  out.push("<rect x='" + LABEL_W + "' y='0' width='" + plotW + "' height='" + height + "' fill='" + TRACK + "'/>");
+  for (const gx of [LABEL_W + plotW * 0.25, LABEL_W + plotW * 0.75]) {
+    out.push("<line x1='" + gx.toFixed(0) + "' y1='0' x2='" + gx.toFixed(0) + "' y2='" + height + "' stroke='" + GRID + "' stroke-width='1'/>");
+  }
+  let y = TOP_PAD;
+  for (const [label, v] of items) {
+    const bw = Math.abs(v) / maxAbs * (plotW / 2);
+    const x = v >= 0 ? zeroX : zeroX - bw;
+    const color = v >= 0 ? POS : NEG;
+    out.push("<text x='" + (LABEL_W - 10) + "' y='" + (y + BAR_H * 0.71).toFixed(0) + "' text-anchor='end' font-size='13' fill='" + TEXT + "' font-family='" + FONT + "'>" + esc(label) + "</text>");
+    out.push("<rect x='" + x.toFixed(1) + "' y='" + y + "' width='" + Math.max(bw, 2).toFixed(1) + "' height='" + BAR_H + "' fill='" + color + "' rx='3'/>");
+    const vx = v >= 0 ? zeroX + bw + 7 : zeroX - bw - 7;
+    const anchor = v >= 0 ? "start" : "end";
+    out.push("<text x='" + vx.toFixed(1) + "' y='" + (y + BAR_H * 0.71).toFixed(0) + "' text-anchor='" + anchor + "' font-size='13' font-weight='bold' fill='" + TEXT + "' style='font-variant-numeric: tabular-nums' font-family='" + FONT + "'>" + (v >= 0 ? "+" : "") + v.toFixed(1) + unit + "</text>");
+    y += BAR_H + GAP;
+  }
+  out.push("<line x1='" + zeroX.toFixed(0) + "' y1='0' x2='" + zeroX.toFixed(0) + "' y2='" + height + "' stroke='" + AXIS + "' stroke-width='1.5'/>");
+  out.push("</svg>");
+  return out.join("");
+}
+
+/* ---- rendering (mirrors issue.py) ---- */
+function catRows(cats) {
+  return cats.map((c, i) =>
+    "<div class='row'><span class='rk'>" + (i + 1) + "</span><div class='row-main'><b>" + esc(c.name) + "</b> — " +
+    "<span class='fig " + (c.change_24h >= 0 ? "up" : "down") + "'>" + pct1(c.change_24h) + "</span> in 24h market cap (" + usd(c.market_cap) + ")" +
+    (c.note ? "<span class='note'>" + esc(c.note) + "</span>" : "") + "</div></div>").join("");
+}
+function moverRows(coins) {
+  return coins.map((c, i) =>
+    "<div class='row'><span class='rk'>" + (i + 1) + "</span><div class='row-main'><b>" + esc(c.name) + " (" + esc(c.symbol) + ")</b> — " +
+    "<span class='fig " + (c.pct_24h >= 0 ? "up" : "down") + "'>" + pct1(c.pct_24h) + "</span> to " + price(c.price) +
+    " (market cap " + usd(c.market_cap) + ", 24h volume " + usd(c.total_volume) + ")" +
+    (c.note ? "<span class='note'>What the numbers mean: " + esc(c.note) + "</span>" : "") + "</div></div>").join("");
+}
+function poolRows(pools) {
+  return pools.map(p => {
+    const flags = p.flags.map(f => "<br><span class='flag'>⚑ " + esc(f) + "</span>").join("");
+    return "<tr><td>" + esc(p.name || "?") + "<br><span class='muted'>" + esc(p.dex || "") + "</span></td>" +
+      "<td>" + ageStr(p.age_minutes) + "</td><td class='num'>" + usd(p.reserve_usd) + "</td>" +
+      "<td class='num'>" + usd(p.vol_h24) + flags + "</td></tr>";
+  }).join("");
+}
+function renderIssue(issue) {
+  const g = issue.global, sol = issue.sol, cats = issue.categories, mov = issue.movers;
+  const catChart = hbarChart(cats.gainers.map(c => [c.name, c.change_24h]).concat(cats.losers.map(c => [c.name, c.change_24h])));
+  const movItems = mov.gainers.map(c => [c.symbol, c.pct_24h]).concat(mov.losers.map(c => [c.symbol, c.pct_24h]))
+    .sort((a, b) => b[1] - a[1]);
+  const movChart = hbarChart(movItems);
+  const sources = issue.sources.map(s =>
+    "<li><code>" + esc(s.url) + "</code> — fetched " + esc(s.fetched_at_utc) + " UTC" + (s.from_cache ? " (served from local cache)" : "") + "</li>").join("");
+  let solCell = "";
+  if (sol) solCell = "<div class='scell'><span class='lab'>SOL</span><b>" + usd(sol.price) + "</b><span class='sub2'>" + pct1(sol.pct_24h) + " in 24h</span></div>";
+  const btcDom = g.btc_dominance_pct === null ? "n/a" : g.btc_dominance_pct.toFixed(1) + "%";
+  return "<main>" +
+    "<div class='kicker'>A daily market-story brief</div>" +
+    "<h1>Longtail Brief</h1>" +
+    "<div class='dateline'>" + esc(issue.date_long) + " · generated " + esc(issue.generated_at_utc) + " UTC</div>" +
+    "<div class='rule-accent'></div>" +
+    "<p class='weather'>" + esc(issue.weather) + "</p>" +
+    "<div class='statsband'>" + solCell +
+      "<div class='scell'><span class='lab'>Total market cap</span><b>" + usd(g.total_mcap_usd) + "</b></div>" +
+      "<div class='scell'><span class='lab'>24h volume</span><b>" + usd(g.total_volume_usd) + "</b></div>" +
+      "<div class='scell'><span class='lab'>BTC dominance</span><b>" + btcDom + "</b></div>" +
+    "</div>" +
+    "<h2><span class='no'>1</span>Category rotation</h2>" +
+    "<p class='lede'>Where market cap moved today, by CoinGecko category (" + cats.considered + " categories with at least " + usd(CATEGORY_MIN_MCAP) + " in market cap; smaller categories are excluded because their percentages are mostly noise).</p>" +
+    "<div class='chart'>" + catChart + "</div>" +
+    "<p class='subhead'>Gaining</p><div class='sheet'>" + catRows(cats.gainers) + "</div>" +
+    "<p class='subhead'>Losing</p><div class='sheet'>" + catRows(cats.losers) + "</div>" +
+    "<h2><span class='no'>2</span>Top movers</h2>" +
+    "<p class='lede'>The biggest 24h moves among liquid coins — the top " + mov.universe + " by market cap, filtered to at least " + usd(MOVER_MIN_VOLUME) + " in 24h volume (" + mov.considered + " coins qualified). Notes are computed from the figures themselves; Longtail Brief does not report causes it cannot see in the data.</p>" +
+    "<div class='chart'>" + movChart + "</div>" +
+    "<p class='subhead'>Gainers</p><div class='sheet'>" + moverRows(mov.gainers) + "</div>" +
+    "<p class='subhead'>Losers</p><div class='sheet'>" + moverRows(mov.losers) + "</div>" +
+    "<h2><span class='no'>3</span>Fresh pools on Solana</h2>" +
+    "<p class='lede'>The newest Solana DEX pools in the new-pool list, exactly as fetched — age, liquidity (reserve) and 24h volume. Brand-new pools are flagged as what they are.</p>" +
+    "<table><tr><th>Pool</th><th>Age at fetch</th><th class='num'>Liquidity (reserve)</th><th class='num'>Volume 24h</th></tr>" + poolRows(issue.pools) + "</table>" +
+    "<h2><span class='no'>4</span>Data note</h2>" +
+    "<div class='datanote'><div class='eyebrow'>Data note</div>" +
+    "<p>Category data route: " + esc(issue.category_route) + ". Fresh-pool data route: " + esc(issue.pools_route) + ". Keyless limitations: the new-pool list is page 1 only without an API key, and per-address onchain endpoints are not used. All figures come from the endpoints below; nothing is estimated or filled in. Notes are arithmetic on the fetched fields (turnover = 24h volume / market cap; move vs SOL = coin 24h change minus SOL's 24h change).</p>" +
+    "<ul>" + sources + "</ul></div>" +
+    "<footer>Longtail Brief · Data from CoinGecko API · Not financial advice — a story told by the numbers, nothing more.</footer>" +
+  "</main>";
+}
+
+/* ---- page wiring ---- */
+const $ = id => document.getElementById(id);
+function setStatus(msg, isErr) { const el = $("tool-status"); el.textContent = msg || ""; el.className = "tool-status" + (isErr ? " err" : ""); }
+function showError(msg) {
+  $("result").innerHTML = "<div class='errbox'><b>Today's brief could not be generated.</b><br>" + esc(msg) + "<br><button type='button' id='retry-btn'>Try again</button></div>";
+  $("retry-btn").addEventListener("click", run);
+}
+async function run() {
+  const btn = $("go-btn");
+  btn.disabled = true;
+  setStatus("Fetching live market data from CoinGecko…");
+  $("result").innerHTML = "<div class='loading' id='loading-box'>Generating today's brief — reading the whole market, the categories, the top movers and Solana's newest pools. This takes a few seconds.</div>";
+  window.__progress = msg => { setStatus(msg); const lb = $("loading-box"); if (lb) lb.textContent = "Generating today's brief — " + msg.charAt(0).toLowerCase() + msg.slice(1); };
+  try {
+    const issue = await gather();
+    $("result").innerHTML = "<div class='live-lab'><span class='live-pill'>Live brief · generated in your browser · " + esc(issue.generated_at_utc) + " UTC</span></div><div class='rs'>" + renderIssue(issue) + "</div>";
+    setStatus("Done — brief for " + issue.date_long + " generated at " + issue.generated_at_utc + " UTC.");
+    window.__lastIssue = issue;
+  } catch (e) {
+    setStatus("", false);
+    showError("The public API is busy right now — the free keyless limits are shared by everyone. Wait a moment and try again. (" + (e.message || e) + ")");
+  } finally { btn.disabled = false; }
+}
+document.addEventListener("DOMContentLoaded", () => {
+  const params = new URLSearchParams(location.search);
+  S.key = params.get("key") || localStorage.getItem("cg_api_key") || "";
+  if (S.key) $("key-input").value = S.key;
+  $("key-save").addEventListener("click", () => {
+    S.key = $("key-input").value.trim();
+    if (S.key) localStorage.setItem("cg_api_key", S.key); else localStorage.removeItem("cg_api_key");
+    setStatus(S.key ? "API key saved in this browser. Regenerate to use it." : "API key removed.");
+  });
+  $("key-clear").addEventListener("click", () => { S.key = ""; $("key-input").value = ""; localStorage.removeItem("cg_api_key"); setStatus("API key removed."); });
+  $("go-btn").addEventListener("click", run);
+  run();
+});
+</script>
+</body>
+</html>

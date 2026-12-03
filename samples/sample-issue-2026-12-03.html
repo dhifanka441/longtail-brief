@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Longtail Brief — Thursday, 03 December 2026</title>
+<style>
+  body { background:#eae5d8; color:#2b2620; margin:0;
+    padding:36px 16px 72px;
+    font-family: Georgia, 'Times New Roman', serif;
+    -webkit-font-smoothing: antialiased; }
+  main { max-width: 820px; margin: 0 auto; background:#fdfcf8;
+    border:1px solid #d5cdb8; border-radius:3px;
+    padding:44px 52px 36px;
+    box-shadow:0 1px 2px rgba(43,38,32,.06),
+      0 24px 56px -16px rgba(43,38,32,.22); }
+  .kicker { text-align:center; letter-spacing:.34em; font-size:.66rem;
+    text-transform:uppercase; color:#8a8172; margin-bottom:4px;
+    font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif; font-weight:600; }
+  h1 { text-align:center; font-size:3.35rem; line-height:1.02;
+    letter-spacing:-.022em; margin:4px 0 6px; font-weight:700; }
+  .dateline { text-align:center; color:#7a7264; font-size:.84rem;
+    font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif; letter-spacing:.02em;
+    border-bottom:3px solid #2b2620; padding-bottom:15px; }
+  .rule-accent { height:1px; background:#b3402e; margin-top:3px; }
+  .weather { font-size:1.58rem; line-height:1.42; text-align:left;
+    margin:30px 2px 20px; padding-left:22px; font-style:italic;
+    border-left:3px solid #b3402e; }
+  .statsband { display:grid; grid-template-columns:repeat(4,1fr);
+    border-top:1px solid #e0dac8; border-bottom:1px solid #e0dac8;
+    margin:0 0 6px; }
+  .scell { padding:13px 16px 12px 0; }
+  .scell + .scell { border-left:1px solid #e0dac8;
+    padding-left:16px; }
+  .scell .lab { display:block; font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size:.66rem; font-weight:700; letter-spacing:.13em;
+    text-transform:uppercase; color:#8a8172; margin-bottom:4px; }
+  .scell b { font-size:1.28rem; font-weight:700; letter-spacing:-.01em;
+    font-variant-numeric:tabular-nums; line-height:1.15; }
+  .scell .sub2 { display:block; font-size:.84rem; color:#7a7264;
+    font-variant-numeric:tabular-nums; margin-top:1px; }
+  h2 { font-size:1.42rem; font-weight:700; letter-spacing:-.012em;
+    border-bottom:1px solid #ddd6c6; padding-bottom:10px;
+    margin:42px 0 14px; }
+  h2 .no { display:inline-flex; align-items:center;
+    justify-content:center; width:1.55em; height:1.55em;
+    background:#b3402e; border-radius:50%; color:#fdfcf8;
+    margin-right:.5em; font-size:.8em; vertical-align:.1em;
+    font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif; font-weight:800;
+    font-variant-numeric:tabular-nums; }
+  p.lede { line-height:1.62; font-size:1.02rem; margin:0 0 6px; }
+  .subhead { font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif; font-size:.7rem; font-weight:750;
+    letter-spacing:.15em; text-transform:uppercase; color:#2b2620;
+    margin:20px 0 2px; }
+  .sheet { margin:0; }
+  .row { display:flex; gap:16px; padding:11px 0 10px;
+    border-top:1px solid #e7e1cf; }
+  .row:first-child { border-top:0; }
+  .rk { flex:none; width:1.7em; font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size:.95rem; font-weight:800; color:#a2987f;
+    font-variant-numeric:tabular-nums; line-height:1.45; }
+  .row-main { line-height:1.55; font-size:1rem; min-width:0; }
+  .row-main .note { display:block; margin-top:2px; }
+  ol, ul { line-height:1.6; padding-left:1.3em; }
+  li { margin:8px 0; }
+  .note { color:#5c5546; font-size:.92rem; }
+  .fig { font-variant-numeric: tabular-nums; font-weight:700; }
+  .up { color:#2e7d4f; } .down { color:#b3402e; }
+  .chart { margin:18px 0 8px; }
+  table { border-collapse:collapse; width:100%; font-size:.95rem; }
+  td, th { border-top:1px solid #ddd6c6; padding:11px 8px;
+    text-align:left; vertical-align:top; }
+  th { border-top:none; color:#7a7264; font-weight:600;
+    font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size:.7rem; text-transform:uppercase; letter-spacing:.11em; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  td:first-child, th:first-child { padding-left:0; }
+  td:last-child, th:last-child { padding-right:0; }
+  .flag { color:#8a5a12; font-size:.88rem; }
+  .datanote { font-size:.88rem; color:#5c5546; line-height:1.65;
+    background:#fdfcf8; border:1px solid #ddd6c6; border-radius:4px;
+    padding:20px 22px 14px; }
+  .datanote .eyebrow { font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif; font-size:.66rem;
+    font-weight:750; letter-spacing:.22em;
+    text-transform:uppercase; color:#b3402e; margin-bottom:8px; }
+  .datanote p { margin-top:0; }
+  .datanote code { font-size:.8rem; word-break:break-all; }
+  footer { margin-top:38px; border-top:1px solid #ddd6c6;
+    padding-top:15px; text-align:center; color:#7a7264;
+    font-family:"Inter", "SF Pro Text", -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size:.82rem; line-height:1.6; }
+  a { color:#2e7d4f; }
+  .muted { color:#7a7264; }
+  @media (max-width: 560px) {
+    body { padding:16px 8px 44px; }
+    main { padding:30px 22px 26px; }
+    h1 { font-size:2.2rem; }
+    .weather { font-size:1.3rem; padding-left:15px; margin-top:24px; }
+    .statsband { grid-template-columns:repeat(2,1fr); }
+    .scell:nth-child(odd) { border-left:0; padding-left:0; }
+    h2 { margin-top:36px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">A daily market-story brief</div>
+  <h1>Longtail Brief</h1>
+  <div class="dateline">Thursday, 03 December 2026 · generated
+    2026-12-03T00:37:16Z UTC</div>
+  <div class="rule-accent"></div>
+
+  <p class="weather">The market fell 3.5% today; SOL did -2.3% — ahead of the market.</p>
+  <div class="statsband"><div class='scell'><span class='lab'>SOL</span><b>$70.69</b><span class='sub2'>-2.3% in 24h</span></div>
+    <div class="scell"><span class="lab">Total market cap</span>
+      <b>$2,062.63B</b></div>
+    <div class="scell"><span class="lab">24h volume</span>
+      <b>$60.64B</b></div>
+    <div class="scell"><span class="lab">BTC dominance</span>
+      <b>57.6%</b></div>
+  </div>
+
+  <h2><span class="no">1</span>Category rotation</h2>
+  <p class="lede">Where market cap moved today, by CoinGecko category
+    (203 categories with at least
+    $100.0M in market cap; smaller categories are
+    excluded because their percentages are mostly noise).</p>
+  <div class="chart"><svg viewBox='0 0 720 271' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><rect x='178' y='0' width='480' height='271' fill='#f0ebdd'/><line x1='298' y1='0' x2='298' y2='271' stroke='#e9e3d3' stroke-width='1'/><line x1='538' y1='0' x2='538' y2='271' stroke='#e9e3d3' stroke-width='1'/><text x='168' y='18' text-anchor='end' font-size='13' fill='#2b2620' font-family='Georgia, 'Times New Roman', serif'>CHF Stablecoin</text><rect x='418.0' y='4' width='240.0' height='20' fill='#2f7a52' rx='3'/><text x='665.0' y='18' text-anchor='start' font-size='13' font-weight='bold' fill='#2b2620' style='font-variant-numeric: tabular-nums' font-family='Georgia, 'Times New Roman', serif'>+56.1%</text><text x='168' y='45' text-anchor='end' font-size='13' fill='#2b2620' font-family='Georgia, 'Times New Roman', serif'>Gaming Marketplace</text><rect x='418.0' y='31' width='42.3' height='20' fill='#2f7a52' rx='3'/><text x='467.3' y='45' text-anchor='start' font-size='13' font-weight='bold' fill='#2b2620' style='font-variant-numeric: tabular-nums' font-family='Georgia, 'Times New Roman', serif'>+9.9%</text><text x='168' y='72' text-anchor='end' font-size='13' fill='#2b2620' font-family='Georgia, 'Times New Roman', serif'>Wojak-Themed</text><rect x='418.0' y='58' width='35.3' height='20' fill='#2f7a52' rx='3'/><text x='460.3' y='72' text-anchor='start' font-size='13' font-weight='bold' fill='#2b2620' style='font-variant-numeric: tabular-nums' font-family='Georgia, 'Times New Roman', serif'>+8.3%</text><text x='168' y='99' text-anchor='end' font-size='13' fill='#2b2620' font-family='Georgia, 'Times New Roman', serif'>Robinhood Chain Meme</text><rect x='418.0' y='85' width='28.9' height='20' fill='#2f7a52' rx='3'/><text x='453.9' y='99' text-anchor='start' font-size='13' font-weight='bold' fill='#2b2620' style='font-variant-numeric: tabular-nums' font-family='Georgia, 'Times New Roman', serif'>+6.7%</text><text x='168' y='126' text-anchor='end' font-size='13' fill='#2b2620' font-family='Georgia, 'Times New Roman', serif'>BONK.fun Ecosystem</text><rect x='418.0' y='112' width='24.1' height='20' fill='#2f7a52' rx='3'/><text x='449.1' y='126' text-anchor='start' font-size='13' font-weight='bold' fill='#2b2620' style='font-variant-numeric: tabular-nums' font-family='Georgia, 'Times New Roman', serif'>+5.6%</text><text x='168' y='153' text-anchor='end' font-size='13' fill='#2b2620' font-family='Georgia, 'Times New Roman', serif'>Crypto-Backed Tokens</text><rect x='343.5' y='139' width='74.5' height='20' fill='#b0523f' rx='3'/><text x='336.5' y='153' text-anchor='end' font-size='13' font-weight='bold' fill='#2b2620' style='font-variant-numeric: tabular-nums' font-family='Georgia, 'Times New Roman', serif'>-17.4%</text><text x='168' y='180' text-anchor='end' font-size='13' fill='#2b2620' font-family='Georgia, 'Times New Roman', serif'>Buidlpad Launchpad</text><rect x='388.7' y='166' width='29.3' height='20' fill='#b0523f' rx='3'/><text x='381.7' y='180' text-anchor='end' font-size='13' font-weight='bold' fill='#2b2620' style='font-variant-numeric: tabular-nums' font-family='Georgia, 'Times New Roman', serif'>-6.8%</text><text x='168' y='207' text-anchor='end' font-size='13' fill='#2b2620' font-family='Georgia, 'Times New Roman', serif'>Gaming Governance Token</text><rect x='392.7' y='193' width='25.3' height='20' fill='#b0523f' rx='3'/><text x='385.7' y='207' text-anchor='end' font-size='13' font-weight='bold' fill='#2b2620' style='font-variant-numeric: tabular-nums' font-family='Georgia, 'Times New Roman', serif'>-5.9%</text><text x='168' y='234' text-anchor='end' font-size='13' fill='#2b2620' font-family='Georgia, 'Times New Roman', serif'>Zero Knowledge (ZK)</text><rect x='393.4' y='220' width='24.6' height='20' fill='#b0523f' rx='3'/><text x='386.4' y='234' text-anchor='end' font-size='13' font-weight='bold' fill='#2b2620' style='font-variant-numeric: tabular-nums' font-family='Georgia, 'Times New Roman', serif'>-5.7%</text><text x='168' y='261' text-anchor='end' font-size='13' fill='#2b2620' font-family='Georgia, 'Times New Roman', serif'>Quantum-Resistant</text><rect x='394.2' y='247' width='23.8' height='20' fill='#b0523f' rx='3'/><text x='387.2' y='261' text-anchor='end' font-size='13' font-weight='bold' fill='#2b2620' style='font-variant-numeric: tabular-nums' font-family='Georgia, 'Times New Roman', serif'>-5.6%</text><line x1='418' y1='0' x2='418' y2='271' stroke='#a2987f' stroke-width='1.5'/></svg></div>
+  <p class="subhead">Gaining</p>
+  <div class="sheet"><div class='row'><span class='rk'>1</span><div class='row-main'><b>CHF Stablecoin</b> — <span class='fig up'>+56.1%</span> in 24h market cap ($133.5M)<span class='note'>Turnover 0.5% of market cap traded in 24h (quiet for a category this size).</span></div></div><div class='row'><span class='rk'>2</span><div class='row-main'><b>Gaming Marketplace</b> — <span class='fig up'>+9.9%</span> in 24h market cap ($125.3M)<span class='note'>Turnover 8.0% of market cap traded in 24h (normal for a category this size).</span></div></div><div class='row'><span class='rk'>3</span><div class='row-main'><b>Wojak-Themed</b> — <span class='fig up'>+8.3%</span> in 24h market cap ($125.1M)<span class='note'>Turnover 3.1% of market cap traded in 24h (normal for a category this size).</span></div></div><div class='row'><span class='rk'>4</span><div class='row-main'><b>Robinhood Chain Meme</b> — <span class='fig up'>+6.7%</span> in 24h market cap ($178.2M)<span class='note'>Turnover 35.3% of market cap traded in 24h (busy for a category this size).</span></div></div><div class='row'><span class='rk'>5</span><div class='row-main'><b>BONK.fun Ecosystem</b> — <span class='fig up'>+5.6%</span> in 24h market cap ($105.2M)<span class='note'>Turnover 14.6% of market cap traded in 24h (busy for a category this size).</span></div></div></div>
+  <p class="subhead">Losing</p>
+  <div class="sheet"><div class='row'><span class='rk'>1</span><div class='row-main'><b>Crypto-Backed Tokens</b> — <span class='fig down'>-17.4%</span> in 24h market cap ($283.4M)<span class='note'>Turnover 504.7% of market cap traded in 24h (busy for a category this size).</span></div></div><div class='row'><span class='rk'>2</span><div class='row-main'><b>Buidlpad Launchpad</b> — <span class='fig down'>-6.8%</span> in 24h market cap ($369.5M)<span class='note'>Turnover 19.5% of market cap traded in 24h (busy for a category this size).</span></div></div><div class='row'><span class='rk'>3</span><div class='row-main'><b>Gaming Governance Token</b> — <span class='fig down'>-5.9%</span> in 24h market cap ($280.3M)<span class='note'>Turnover 46.2% of market cap traded in 24h (busy for a category this size).</span></div></div><div class='row'><span class='rk'>4</span><div class='row-main'><b>Zero Knowledge (ZK)</b> — <span class='fig down'>-5.7%</span> in 24h market cap ($16.40B)<span class='note'>Turnover 4.8% of market cap traded in 24h (normal for a category this size).</span></div></div><div class='row'><span class='rk'>5</span><div class='row-main'><b>Quantum-Resistant</b> — <span class='fig down'>-5.6%</span> in 24h market cap ($15.23B)<span class='note'>Turnover 4.6% of market cap traded in 24h (normal for a category this size).</span></div></div></div>
+
+  <h2><span class="no">2</span>Top movers</h2>
+  <p class="lede">The biggest 24h moves among liquid coins — the top
+    250 by market cap, filtered to at least
+    $1.0M in 24h volume (200 coins
+    qualified). Notes are computed from the figures themselves;
+    Longtail Brief does not report causes it cannot see in the data.</p>
+  <div class="chart"><svg viewBox='0 0 720 271' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><rect x='178' y='0' width='480' height='271' fill='#f0ebdd'/><line x1='298' y1='0' x2='298' y2='271' stroke='#e9e3d3' stroke-width='1'/><line x1='538' y1='0' x2='538' y2='271' stroke='#e9e3d3' stroke-width='1'/><text x='168' y='18' text-anchor='end' font-size='13' fill='#2b2620' font-family='Georgia, 'Times New Roman', serif'>RITUAL</text><rect x='418.0' y='4' width='240.0' height='20' fill='#2f7a52' rx='3'/><text x='665.0' y='18' text-anchor='start' font-size='13' font-weight='bold' fill='#2b2620' style='font-variant-numeric: tabular-nums' font-family='Georgia, 'Times New Roman', serif'>+1057.4%</text><text x='168' y='45' text-anchor='end' font-size='13' fill='#2b2620' font-family='Georgia, 'Times New Roman', serif'>EVAA</text><rect x='418.0' y='31' width='5.8' height='20' fill='#2f7a52' rx='3'/><text x='430.8' y='45' text-anchor='start' font-size='13' font-weight='bold' fill='#2b2620' style='font-variant-numeric: tabular-nums' font-family='Georgia, 'Times New Roman', serif'>+25.5%</text><text x='168' y='72' text-anchor='end' font-size='13' fill='#2b2620' font-family='Georgia, 'Times New Roman', serif'>USELESS</text><rect x='418.0' y='58' width='2.0' height='20' fill='#2f7a52' rx='3'/><text x='426.4' y='72' text-anchor='start' font-size='13' font-weight='bold' fill='#2b2620' style='font-variant-numeric: tabular-nums' font-family='Georgia, 'Times New Roman', serif'>+6.3%</text><text x='168' y='99' text-anchor='end' font-size='13' fill='#2b2620' font-family='Georgia, 'Times New Roman', serif'>APEPE</text><rect x='418.0' y='85' width='2.0' height='20' fill='#2f7a52' rx='3'/><text x='426.2' y='99' text-anchor='start' font-size='13' font-weight='bold' fill='#2b2620' style='font-variant-numeric: tabular-nums' font-family='Georgia, 'Times New Roman', serif'>+5.3%</text><text x='168' y='126' text-anchor='end' font-size='13' fill='#2b2620' font-family='Georgia, 'Times New Roman', serif'>MON</text><rect x='418.0' y='112' width='2.0' height='20' fill='#2f7a52' rx='3'/><text x='426.2' y='126' text-anchor='start' font-size='13' font-weight='bold' fill='#2b2620' style='font-variant-numeric: tabular-nums' font-family='Georgia, 'Times New Roman', serif'>+5.2%</text><text x='168' y='153' text-anchor='end' font-size='13' fill='#2b2620' font-family='Georgia, 'Times New Roman', serif'>SOSO</text><rect x='416.2' y='139' width='2.0' height='20' fill='#b0523f' rx='3'/><text x='409.2' y='153' text-anchor='end' font-size='13' font-weight='bold' fill='#2b2620' style='font-variant-numeric: tabular-nums' font-family='Georgia, 'Times New Roman', serif'>-8.0%</text><text x='168' y='180' text-anchor='end' font-size='13' fill='#2b2620' font-family='Georgia, 'Times New Roman', serif'>FF</text><rect x='415.9' y='166' width='2.1' height='20' fill='#b0523f' rx='3'/><text x='408.9' y='180' text-anchor='end' font-size='13' font-weight='bold' fill='#2b2620' style='font-variant-numeric: tabular-nums' font-family='Georgia, 'Times New Roman', serif'>-9.1%</text><text x='168' y='207' text-anchor='end' font-size='13' fill='#2b2620' font-family='Georgia, 'Times New Roman', serif'>STRK</text><rect x='415.8' y='193' width='2.2' height='20' fill='#b0523f' rx='3'/><text x='408.8' y='207' text-anchor='end' font-size='13' font-weight='bold' fill='#2b2620' style='font-variant-numeric: tabular-nums' font-family='Georgia, 'Times New Roman', serif'>-9.8%</text><text x='168' y='234' text-anchor='end' font-size='13' fill='#2b2620' font-family='Georgia, 'Times New Roman', serif'>WLFI</text><rect x='415.4' y='220' width='2.6' height='20' fill='#b0523f' rx='3'/><text x='408.4' y='234' text-anchor='end' font-size='13' font-weight='bold' fill='#2b2620' style='font-variant-numeric: tabular-nums' font-family='Georgia, 'Times New Roman', serif'>-11.3%</text><text x='168' y='261' text-anchor='end' font-size='13' fill='#2b2620' font-family='Georgia, 'Times New Roman', serif'>PEARL</text><rect x='414.9' y='247' width='3.1' height='20' fill='#b0523f' rx='3'/><text x='407.9' y='261' text-anchor='end' font-size='13' font-weight='bold' fill='#2b2620' style='font-variant-numeric: tabular-nums' font-family='Georgia, 'Times New Roman', serif'>-13.6%</text><line x1='418' y1='0' x2='418' y2='271' stroke='#a2987f' stroke-width='1.5'/></svg></div>
+  <p class="subhead">Gainers</p>
+  <div class="sheet"><div class='row'><span class='rk'>1</span><div class='row-main'><b>Ritual (RITUAL)</b> — <span class='fig up'>+1057.4%</span> to $0.2637 (market cap $474.6M, 24h volume $291.1M)<span class='note'>What the numbers mean: turnover 61.3% of its market cap in 24h (busy); it moved 1059.7 points beyond SOL&#x27;s -2.3%, so most of the move is its own; a smaller cap (under $1B), where moves this size are more common.</span></div></div><div class='row'><span class='rk'>2</span><div class='row-main'><b>EVAA Protocol (EVAA)</b> — <span class='fig up'>+25.5%</span> to $17.84 (market cap $118.1M, 24h volume $77.2M)<span class='note'>What the numbers mean: turnover 65.4% of its market cap in 24h (busy); it moved 27.8 points beyond SOL&#x27;s -2.3%, so most of the move is its own; a smaller cap (under $1B), where moves this size are more common.</span></div></div><div class='row'><span class='rk'>3</span><div class='row-main'><b>Useless Coin (USELESS)</b> — <span class='fig up'>+6.3%</span> to $0.0975 (market cap $97.5M, 24h volume $14.7M)<span class='note'>What the numbers mean: turnover 15.0% of its market cap in 24h (busy); it moved 8.6 points beyond SOL&#x27;s -2.3%, so most of the move is its own; a smaller cap (under $1B), where moves this size are more common.</span></div></div><div class='row'><span class='rk'>4</span><div class='row-main'><b>Ape and Pepe (APEPE)</b> — <span class='fig up'>+5.3%</span> to $0.00000159 (market cap $333.1M, 24h volume $16.0M)<span class='note'>What the numbers mean: turnover 4.8% of its market cap in 24h (normal); it moved 7.6 points beyond SOL&#x27;s -2.3%, so most of the move is its own; a smaller cap (under $1B), where moves this size are more common.</span></div></div><div class='row'><span class='rk'>5</span><div class='row-main'><b>Monad (MON)</b> — <span class='fig up'>+5.2%</span> to $0.00907002 (market cap $234.5M, 24h volume $104.9M)<span class='note'>What the numbers mean: turnover 44.7% of its market cap in 24h (busy); it moved 7.5 points beyond SOL&#x27;s -2.3%, so most of the move is its own; a smaller cap (under $1B), where moves this size are more common.</span></div></div></div>
+  <p class="subhead">Losers</p>
+  <div class="sheet"><div class='row'><span class='rk'>1</span><div class='row-main'><b>Pearl (PEARL)</b> — <span class='fig down'>-13.6%</span> to $1.47 (market cap $585.3M, 24h volume $15.5M)<span class='note'>What the numbers mean: turnover 2.6% of its market cap in 24h (normal); it moved 11.3 points beyond SOL&#x27;s -2.3%, so most of the move is its own; a smaller cap (under $1B), where moves this size are more common.</span></div></div><div class='row'><span class='rk'>2</span><div class='row-main'><b>World Liberty Financial (WLFI)</b> — <span class='fig down'>-11.3%</span> to $0.0129 (market cap $343.6M, 24h volume $98.8M)<span class='note'>What the numbers mean: turnover 28.8% of its market cap in 24h (busy); it moved 9.0 points beyond SOL&#x27;s -2.3%, so most of the move is its own; a smaller cap (under $1B), where moves this size are more common.</span></div></div><div class='row'><span class='rk'>3</span><div class='row-main'><b>Starknet (STRK)</b> — <span class='fig down'>-9.8%</span> to $0.0248 (market cap $196.4M, 24h volume $29.3M)<span class='note'>What the numbers mean: turnover 14.9% of its market cap in 24h (busy); it moved 7.5 points beyond SOL&#x27;s -2.3%, so most of the move is its own; a smaller cap (under $1B), where moves this size are more common.</span></div></div><div class='row'><span class='rk'>4</span><div class='row-main'><b>Falcon Finance (FF)</b> — <span class='fig down'>-9.1%</span> to $0.0823 (market cap $308.5M, 24h volume $5.4M)<span class='note'>What the numbers mean: turnover 1.7% of its market cap in 24h (quiet); it moved 6.8 points beyond SOL&#x27;s -2.3%, so most of the move is its own; a smaller cap (under $1B), where moves this size are more common.</span></div></div><div class='row'><span class='rk'>5</span><div class='row-main'><b>SoSoValue (SOSO)</b> — <span class='fig down'>-8.0%</span> to $0.2700 (market cap $99.1M, 24h volume $5.0M)<span class='note'>What the numbers mean: turnover 5.0% of its market cap in 24h (normal); it moved 5.7 points beyond SOL&#x27;s -2.3%, so most of the move is its own; a smaller cap (under $1B), where moves this size are more common.</span></div></div></div>
+
+  <h2><span class="no">3</span>Fresh pools on Solana</h2>
+  <p class="lede">The newest Solana DEX pools in CoinGecko's new-pool
+    list, exactly as fetched — age, liquidity (reserve) and 24h
+    volume. Brand-new pools are flagged as what they are.</p>
+  <table>
+    <tr><th>Pool</th><th>Age at fetch</th>
+      <th class="num">Liquidity (reserve)</th>
+      <th class="num">Volume 24h</th></tr>
+    <tr><td>DOG / SOL<br><span class='muted'>pump-fun</span></td><td>1 min old</td><td class='num'>$2</td><td class='num'>$15.02<br><span class='flag'>⚑ minutes old with near-zero liquidity — treat every figure for it as provisional</span></td></tr><tr><td>Guan Yu / GOOGLx<br><span class='muted'>pump-fun</span></td><td>1 min old</td><td class='num'>$3</td><td class='num'>$577.00<br><span class='flag'>⚑ minutes old with near-zero liquidity — treat every figure for it as provisional</span></td></tr><tr><td>RESET / SOL<br><span class='muted'>meteora-damm-v2</span></td><td>1 min old</td><td class='num'>$0.11</td><td class='num'>$0.00<br><span class='flag'>⚑ minutes old with near-zero liquidity — treat every figure for it as provisional</span></td></tr><tr><td>RESET / SOL<br><span class='muted'>pumpswap</span></td><td>1 min old</td><td class='num'>$13</td><td class='num'>$2</td></tr><tr><td>RESET / SOL<br><span class='muted'>meteora-dbc</span></td><td>1 min old</td><td class='num'>$0.03</td><td class='num'>$0.01<br><span class='flag'>⚑ minutes old with near-zero liquidity — treat every figure for it as provisional</span></td></tr><tr><td>SXSN / SOL<br><span class='muted'>pump-fun</span></td><td>1 min old</td><td class='num'>$2</td><td class='num'>$4.14<br><span class='flag'>⚑ minutes old with near-zero liquidity — treat every figure for it as provisional</span></td></tr><tr><td>SCROLL / SOL<br><span class='muted'>pump-fun</span></td><td>1 min old</td><td class='num'>$2</td><td class='num'>$10.47<br><span class='flag'>⚑ minutes old with near-zero liquidity — treat every figure for it as provisional</span></td></tr><tr><td>blizzard / SOL<br><span class='muted'>pump-fun</span></td><td>1 min old</td><td class='num'>$2</td><td class='num'>$0.07<br><span class='flag'>⚑ minutes old with near-zero liquidity — treat every figure for it as provisional</span></td></tr><tr><td>XI / SPCXx<br><span class='muted'>stonkfun</span></td><td>1 min old</td><td class='num'>$3</td><td class='num'>$266.70<br><span class='flag'>⚑ minutes old with near-zero liquidity — treat every figure for it as provisional</span></td></tr><tr><td>blizzard / SOL<br><span class='muted'>pump-fun</span></td><td>1 min old</td><td class='num'>$2</td><td class='num'>$10.49<br><span class='flag'>⚑ minutes old with near-zero liquidity — treat every figure for it as provisional</span></td></tr>
+  </table>
+
+  <h2><span class="no">4</span>Data note</h2>
+  <div class="datanote">
+    <div class="eyebrow">Data note</div>
+    <p>Category data route: GET /coins/categories (verified keyless 2026-12-03, HTTP 200; no fallback in use).
+    Keyless limitations: the new-pool list is page 1 only without an
+    API key, and per-address onchain endpoints are not used. All
+    figures come from the endpoints below; nothing is estimated or
+    filled in. Notes are arithmetic on the fetched fields (turnover =
+    24h volume / market cap; move vs SOL = coin 24h change minus
+    SOL's 24h change).</p>
+    <ul><li><code>https://api.coingecko.com/api/v3/global</code> — fetched 2026-12-03T00:37:17Z UTC</li><li><code>https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&amp;order=market_cap_desc&amp;per_page=250&amp;page=1&amp;price_change_percentage=24h</code> — fetched 2026-12-03T00:37:20Z UTC</li><li><code>https://api.coingecko.com/api/v3/coins/categories</code> — fetched 2026-12-03T00:37:22Z UTC</li><li><code>https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1</code> — fetched 2026-12-03T00:37:25Z UTC</li></ul>
+  </div>
+
+  <footer>Longtail Brief · Data from CoinGecko API · Not financial
+    advice — a story told by the numbers, nothing more.</footer>
+</main>
+</body>
+</html>
